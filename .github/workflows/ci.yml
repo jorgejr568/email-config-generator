@@ -1,0 +1,50 @@
+name: CI
+
+on:
+    push:
+        branches: [master]
+    pull_request:
+        branches: [master]
+
+jobs:
+    test:
+        name: PHP ${{ matrix.php }}
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                php: ['8.2', '8.3']
+
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+
+            - name: Setup PHP
+              uses: shivammathur/setup-php@v2
+              with:
+                  php-version: ${{ matrix.php }}
+                  extensions: gd, mbstring, pdo, pdo_sqlite, sockets, session
+                  coverage: none
+                  tools: composer:v2
+
+            - name: Cache Composer dependencies
+              uses: actions/cache@v4
+              with:
+                  path: vendor
+                  key: composer-${{ matrix.php }}-${{ hashFiles('composer.lock') }}
+                  restore-keys: composer-${{ matrix.php }}-
+
+            - name: Install dependencies
+              run: composer install --no-interaction --no-progress --prefer-dist
+
+            - name: Validate composer.json
+              run: composer validate --strict
+
+            - name: Lint (PHP-CS-Fixer)
+              run: vendor/bin/php-cs-fixer fix --dry-run --diff --no-interaction
+
+            - name: Static analysis (PHPStan)
+              run: vendor/bin/phpstan analyse src --level=8 --no-progress
+
+            - name: Unit + integration tests (PHPUnit)
+              run: vendor/bin/phpunit tests/Unit/ tests/Integration/
