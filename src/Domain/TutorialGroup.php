@@ -6,7 +6,9 @@ namespace EmailConfig\Domain;
 
 final readonly class TutorialGroup
 {
-    public function __construct(public int $id, public string $name)
-    {
+    public function __construct(
+        public string $slug,
+        public string $name,
+    ) {
     }
 }
