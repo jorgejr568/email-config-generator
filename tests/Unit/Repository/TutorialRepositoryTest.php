@@ -18,6 +18,7 @@ final class TutorialRepositoryTest extends TestCase
     {
         $this->pdo = new PDO('sqlite::memory:');
         $this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $this->pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
         $this->pdo->exec('CREATE TABLE CE_grupos (id_grupo INTEGER PRIMARY KEY, nome TEXT)');
         $this->pdo->exec('CREATE TABLE CE_tutoriais (id_tutorial INTEGER PRIMARY KEY, nome TEXT, grupo INTEGER, status TEXT)');
         $this->pdo->exec("INSERT INTO CE_grupos VALUES (1,'Mobile'),(2,'Desktop')");
@@ -46,6 +47,14 @@ final class TutorialRepositoryTest extends TestCase
     public function test_find_returns_null_when_missing(): void
     {
         self::assertNull($this->repo->find(999));
+    }
+
+    public function test_find_returns_tutorial_regardless_of_published_status(): void
+    {
+        $t = $this->repo->find(3);
+        self::assertNotNull($t);
+        self::assertSame(TutorialStatus::EM_DESENVOLVIMENTO, $t->status);
+        self::assertFalse($t->isPublished());
     }
 
     public function test_published_excludes_em_desenvolvimento(): void
