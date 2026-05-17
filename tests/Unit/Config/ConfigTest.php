@@ -85,4 +85,41 @@ final class ConfigTest extends TestCase
         self::assertSame('relative/log', $config->logPath());
         self::assertSame('relative/cache', $config->twigCache());
     }
+
+    public function test_db_table_prefix_accepts_valid_identifier(): void
+    {
+        $env = $this->validEnv();
+        $env['DB_TABLE_PREFIX'] = 'app_42_';
+        $config = new Config($env);
+        self::assertSame('app_42_', $config->dbTablePrefix());
+    }
+
+    public function test_db_table_prefix_rejects_special_chars(): void
+    {
+        $env = $this->validEnv();
+        $env['DB_TABLE_PREFIX'] = 'foo;DROP';
+        $config = new Config($env);
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessageMatches('/DB_TABLE_PREFIX/');
+        $config->dbTablePrefix();
+    }
+
+    /** @return array<string, string> */
+    private function validEnv(): array
+    {
+        return [
+            'APP_BASE_URL' => 'http://localhost/',
+            'APP_DEBUG' => 'false',
+            'DB_HOST' => '127.0.0.1',
+            'DB_PORT' => '3306',
+            'DB_NAME' => 'x',
+            'DB_USER' => 'x',
+            'DB_PASS' => '',
+            'DB_TABLE_PREFIX' => 'CE_',
+            'STORAGE_IMAGES_ORIGINALS' => '/o',
+            'STORAGE_IMAGES_GENERATED' => '/g',
+            'LOG_PATH' => '/var/log/x.log',
+            'TWIG_CACHE' => '/cache',
+        ];
+    }
 }

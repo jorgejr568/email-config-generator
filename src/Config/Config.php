@@ -43,7 +43,11 @@ final class Config
     }
     public function dbTablePrefix(): string
     {
-        return $this->requireString('DB_TABLE_PREFIX');
+        $prefix = $this->requireString('DB_TABLE_PREFIX');
+        if (preg_match('/\A[A-Za-z_][A-Za-z0-9_]*\z/', $prefix) !== 1) {
+            throw new \RuntimeException("Invalid DB_TABLE_PREFIX: {$prefix} (must match /^[A-Za-z_][A-Za-z0-9_]*$/)");
+        }
+        return $prefix;
     }
     public function originalsPath(): string
     {
