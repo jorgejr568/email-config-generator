@@ -41,4 +41,17 @@ final class TutorialRendererTest extends TestCase
             EmailAddress::fromString('a@b.com'),
         );
     }
+
+    public function test_renders_real_blackberry_template_with_full_twig_env(): void
+    {
+        $twig = new Environment(new \Twig\Loader\FilesystemLoader(__DIR__ . '/../../../templates'));
+        $renderer = new TutorialRenderer($twig);
+
+        $html = $renderer->render(
+            new Tutorial(1, 'BlackBerry', 1, TutorialStatus::OK),
+            EmailAddress::fromString('jorge@example.com'),
+        );
+        self::assertStringContainsString('mbox.example.com', $html);
+        self::assertStringContainsString('jorge=example.com', $html);
+    }
 }
