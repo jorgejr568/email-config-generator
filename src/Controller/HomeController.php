@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 namespace EmailConfig\Controller;
 
-use EmailConfig\Repository\GroupRepository;
-use EmailConfig\Repository\TutorialRepository;
+use EmailConfig\Catalog\TutorialCatalog;
 use EmailConfig\Service\MobileDetector;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -14,8 +13,7 @@ use Twig\Environment;
 final class HomeController
 {
     public function __construct(
-        private readonly TutorialRepository $tutorials,
-        private readonly GroupRepository $groups,
+        private readonly TutorialCatalog $catalog,
         private readonly MobileDetector $detector,
         private readonly Environment $twig,
         private readonly string $baseUrl,
@@ -28,10 +26,10 @@ final class HomeController
         $ua = $req->getHeaderLine('User-Agent');
         $isMobile = $this->detector->isMobile($ua);
 
-        $groups = $this->groups->all();
+        $groups = $this->catalog->groups();
         $tutorialsByGroup = [];
         foreach ($groups as $g) {
-            $tutorialsByGroup[$g->id] = $this->tutorials->publishedInGroup($g->id);
+            $tutorialsByGroup[$g->slug] = $this->catalog->tutorialsInGroup($g->slug);
         }
 
         $html = $this->twig->render('home.html.twig', [
@@ -39,8 +37,8 @@ final class HomeController
             'isMobile' => $isMobile,
             'groups' => $groups,
             'tutorialsByGroup' => $tutorialsByGroup,
-            'tutorials' => $isMobile ? $this->tutorials->published() : [],
-            'selectedTutorialId' => isset($query['tutorial']) ? (int) $query['tutorial'] : null,
+            'tutorials' => $isMobile ? $this->catalog->all() : [],
+            'selectedTutorialSlug' => (string) ($query['tutorial'] ?? ''),
             'selectedEmail' => (string) ($query['email'] ?? ''),
             'csrf' => [
                 'name' => (string) $req->getAttribute('csrf_name'),
