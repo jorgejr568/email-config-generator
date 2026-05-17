@@ -1,0 +1,52 @@
+<?php
+declare(strict_types=1);
+
+namespace EmailConfig\Bootstrap;
+
+use DI\Container;
+use DI\ContainerBuilder;
+use EmailConfig\Config\Config;
+use Monolog\Handler\StreamHandler;
+use Monolog\Logger;
+use PDO;
+use Psr\Log\LoggerInterface;
+use Twig\Environment;
+use Twig\Loader\FilesystemLoader;
+
+final class ContainerFactory
+{
+    /** @param array<string, string> $env */
+    public static function create(array $env): Container
+    {
+        $builder = new ContainerBuilder();
+        $builder->useAutowiring(true);
+        $builder->addDefinitions([
+            Config::class => static fn () => new Config($env),
+            PDO::class => static function (Config $c): PDO {
+                $dsn = sprintf(
+                    'mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
+                    $c->dbHost(), $c->dbPort(), $c->dbName()
+                );
+                return new PDO($dsn, $c->dbUser(), $c->dbPass(), [
+                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                    PDO::ATTR_EMULATE_PREPARES => false,
+                ]);
+            },
+            Environment::class => static function (Config $c): Environment {
+                $loader = new FilesystemLoader(__DIR__ . '/../../templates');
+                return new Environment($loader, [
+                    'cache' => $c->debug() ? false : $c->twigCache(),
+                    'autoescape' => 'html',
+                    'strict_variables' => true,
+                ]);
+            },
+            LoggerInterface::class => static function (Config $c): LoggerInterface {
+                $log = new Logger('app');
+                $log->pushHandler(new StreamHandler($c->logPath(), Logger::DEBUG));
+                return $log;
+            },
+        ]);
+        return $builder->build();
+    }
+}
