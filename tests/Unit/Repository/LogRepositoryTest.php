@@ -15,15 +15,15 @@ final class LogRepositoryTest extends TestCase
         $pdo = new PDO('sqlite::memory:');
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-        $pdo->exec('CREATE TABLE CE_log (id_log INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT, tutorial INTEGER, data_hora TEXT, IP TEXT)');
+        $pdo->exec('CREATE TABLE CE_log (id_log INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT, tutorial TEXT, data_hora TEXT, IP TEXT)');
 
         $repo = new LogRepository($pdo, 'CE_');
-        $id = $repo->record('foo@bar.com', 4, '10.0.0.1');
+        $id = $repo->record('foo@bar.com', 'iphone-imap', '10.0.0.1');
 
         self::assertSame(1, $id);
         $row = $pdo->query('SELECT * FROM CE_log')->fetch();
         self::assertSame('foo@bar.com', $row['email']);
-        self::assertSame(4, (int) $row['tutorial']);
+        self::assertSame('iphone-imap', (string) $row['tutorial']);
         self::assertSame('10.0.0.1', $row['IP']);
     }
 
@@ -32,8 +32,8 @@ final class LogRepositoryTest extends TestCase
         $pdo = new PDO('sqlite::memory:');
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-        $pdo->exec('CREATE TABLE CE_log (id_log INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT, tutorial INTEGER, data_hora TEXT, IP TEXT)');
-        $pdo->exec("INSERT INTO CE_log VALUES (7,'x@y.z',1,'2026-01-01 00:00:00','1.1.1.1')");
+        $pdo->exec('CREATE TABLE CE_log (id_log INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT, tutorial TEXT, data_hora TEXT, IP TEXT)');
+        $pdo->exec("INSERT INTO CE_log VALUES (7,'x@y.z','blackberry','2026-01-01 00:00:00','1.1.1.1')");
 
         $repo = new LogRepository($pdo, 'CE_');
         self::assertSame(7, $repo->findByHash(md5('7')));
@@ -47,8 +47,8 @@ final class LogRepositoryTest extends TestCase
         $pdo = new PDO('sqlite::memory:');
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-        $pdo->exec('CREATE TABLE CE_log (id_log INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT, tutorial INTEGER, data_hora TEXT, IP TEXT)');
-        $pdo->exec("INSERT INTO CE_log VALUES (42,'foo@bar.com',1,'2026-01-01 00:00:00','127.0.0.1')");
+        $pdo->exec('CREATE TABLE CE_log (id_log INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT, tutorial TEXT, data_hora TEXT, IP TEXT)');
+        $pdo->exec("INSERT INTO CE_log VALUES (42,'foo@bar.com','iphone-imap','2026-01-01 00:00:00','127.0.0.1')");
 
         $repo = new LogRepository($pdo, 'CE_');
         self::assertSame('sqlite', $pdo->getAttribute(PDO::ATTR_DRIVER_NAME));

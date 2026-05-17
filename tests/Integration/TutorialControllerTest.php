@@ -72,7 +72,6 @@ final class TutorialControllerTest extends TestCase
 
     public function test_success_renders_tutorial_and_feedback(): void
     {
-        $this->markTestSkipped('Awaiting LogRepository::record() signature update in Task 8');
         $controller = $this->makeController(true, 'TUTORIAL_BODY');
         $response = $controller(
             $this->postRequest(['email' => 'a@b.com', 'tutorial' => 'iphone-imap']),
@@ -85,8 +84,6 @@ final class TutorialControllerTest extends TestCase
 
     public function test_success_logs_with_tutorial_slug(): void
     {
-        $this->markTestSkipped('Awaiting LogRepository::record() signature update in Task 8');
-
         $catalog = new TutorialCatalog();
 
         $domain = $this->createMock(DomainChecker::class);

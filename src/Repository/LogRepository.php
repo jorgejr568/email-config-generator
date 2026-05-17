@@ -14,7 +14,7 @@ class LogRepository
     ) {
     }
 
-    public function record(string $email, int $tutorialId, string $ip): int
+    public function record(string $email, string $tutorialSlug, string $ip): int
     {
         $stmt = $this->pdo->prepare(
             "INSERT INTO {$this->prefix}log (email, tutorial, data_hora, IP)
@@ -22,7 +22,7 @@ class LogRepository
         );
         $stmt->execute([
             'email' => $email,
-            'tutorial' => $tutorialId,
+            'tutorial' => $tutorialSlug,
             'ts' => date('Y-m-d H:i:s'),
             'ip' => $ip,
         ]);
