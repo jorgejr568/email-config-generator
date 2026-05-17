@@ -8,7 +8,7 @@ use EmailConfig\Domain\Tutorial;
 use Twig\Environment;
 use Twig\Error\LoaderError;
 
-final class TutorialRenderer
+class TutorialRenderer
 {
     public function __construct(private readonly Environment $twig) {}
 

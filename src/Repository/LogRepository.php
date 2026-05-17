@@ -6,7 +6,7 @@ namespace EmailConfig\Repository;
 use PDO;
 use PDOException;
 
-final class LogRepository
+class LogRepository
 {
     public function __construct(
         private readonly PDO $pdo,

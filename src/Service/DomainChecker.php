@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace EmailConfig\Service;
 
-final class DomainChecker
+class DomainChecker
 {
     /** @var \Closure(string, int, float): mixed */
     private \Closure $opener;
