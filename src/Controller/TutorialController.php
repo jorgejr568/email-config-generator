@@ -64,7 +64,13 @@ final class TutorialController
             ],
         ]);
 
-        $res->getBody()->write($rendered . $feedback);
+        $title = htmlspecialchars($tutorial->name, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        $res->getBody()->write(
+            '<article class="tutorial-body"><h2 class="tutorial-title">' . $title . '</h2>'
+            . $rendered
+            . '</article>'
+            . $feedback
+        );
         return $res->withHeader('Content-Type', 'text/html; charset=utf-8');
     }
 

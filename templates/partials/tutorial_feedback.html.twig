@@ -1,12 +1,16 @@
-<div class="utilidade-tutorial">
-    <div class="well">
-        <p>Este tutorial lhe foi útil?</p>
-        <form onsubmit="return false" class="form-inline">
-            <label><input type="radio" name="util" value="true"> Sim&nbsp;&nbsp;&nbsp;</label>
-            <label><input type="radio" name="util" value="false"> Não</label>
-            <input type="hidden" name="log" value="{{ logHash }}">
-            <input type="hidden" name="csrf_name" value="{{ csrf.name }}">
-            <input type="hidden" name="csrf_value" value="{{ csrf.value }}">
-        </form>
-    </div>
+<div class="feedback">
+    <p class="feedback-question">Este tutorial foi útil?</p>
+    <form class="feedback-options" onsubmit="return false;">
+        <div class="feedback-option">
+            <input type="radio" id="util-yes" name="util" value="true">
+            <label for="util-yes">Sim</label>
+        </div>
+        <div class="feedback-option">
+            <input type="radio" id="util-no" name="util" value="false">
+            <label for="util-no">Não</label>
+        </div>
+        <input type="hidden" name="log" value="{{ logHash }}">
+        <input type="hidden" name="csrf_name" value="{{ csrf.name }}">
+        <input type="hidden" name="csrf_value" value="{{ csrf.value }}">
+    </form>
 </div>

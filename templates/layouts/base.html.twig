@@ -3,41 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}Configuração de e-mail{% endblock %}</title>
-    <link rel="stylesheet" href="{{ asset('assets/bootstrap/css/bootstrap.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/font-awesome/css/font-awesome.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/select2/select2.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/select2/select2-bootstrap.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/sweetalert/sweet-alert.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/origin/css/style.css') }}">
+    <title>{% block title %}Configuração de e-mail · Hostnet{% endblock %}</title>
+    <meta name="description" content="Tutoriais passo-a-passo para configurar sua conta de e-mail Hostnet em qualquer cliente.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="{{ asset('assets/css/app.css') }}">
     {% block head %}{% endblock %}
 </head>
 <body>
-<div class="container-fluid">
-    <div class="row">
-        <div class="col-md-12 text-center">
-            <a href="{{ base_url }}">
-                <img src="{{ asset('assets/img/hostnet-logo.png') }}"
-                     alt="Hostnet" class="logo">
-            </a>
-        </div>
-    </div>
-    <div class="row">
-        <div class="container">
-            {% block content %}{% endblock %}
-        </div>
-    </div>
-</div>
-<footer class="footer text-center well">
-    <p>&copy; 2000-{{ "now"|date("Y") }} Hostnet. Todos os direitos reservados.</p>
-</footer>
+<div class="page">
+    <header class="site-header">
+        <a href="{{ base_url }}" aria-label="Hostnet · Início">
+            <img src="{{ asset('assets/img/hostnet-logo.png') }}" alt="Hostnet">
+        </a>
+        <span class="site-header-meta">Manual · {{ "now"|date("Y") }}</span>
+    </header>
 
-<script src="{{ asset('assets/jquery/jquery.min.js') }}"></script>
-<script src="{{ asset('assets/bootstrap/js/bootstrap.min.js') }}"></script>
-<script src="{{ asset('assets/select2/select2.min.js') }}"></script>
-<script src="{{ asset('assets/select2/pt-BR.js') }}"></script>
-<script src="{{ asset('assets/sweetalert/sweet-alert.min.js') }}"></script>
-<script src="{{ asset('assets/origin/js/script.js') }}"></script>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2000–{{ "now"|date("Y") }} Hostnet · Todos os direitos reservados</p>
+        <span class="site-footer-meta">pt-BR</span>
+    </footer>
+</div>
+
+<dialog id="lightbox" class="lightbox" aria-label="Imagem ampliada">
+    <button type="button" class="lightbox-close" aria-label="Fechar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+        </svg>
+    </button>
+    <img src="" alt="">
+</dialog>
+
+<script src="{{ asset('assets/js/app.js') }}" defer></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

@@ -1,59 +1,60 @@
 {% extends 'layouts/base.html.twig' %}
 
-{% block content %}
-<div class="row">
-    <div class="col-md-10 col-md-offset-1">
-        <form id="tutorial-form" class="form-horizontal" method="post" action="{{ base_url }}/tutorial">
-            <input type="hidden" name="csrf_name" value="{{ csrf.name }}">
-            <input type="hidden" name="csrf_value" value="{{ csrf.value }}">
-            <div class="col-md-12">
-                <div class="form-group">
-                    <div class="col-md-3">
-                        <label for="tutorialSelector" class="control-label">Selecione o tutorial</label>
-                    </div>
-                    <div class="col-md-9">
-                        <select id="tutorialSelector" name="tutorial" class="form-control select2">
-                            <option></option>
-                            {% if isMobile %}
-                                {% for t in tutorials %}
-                                    <option value="{{ t.slug }}" {{ t.slug == selectedTutorialSlug ? 'selected' }}>{{ t.name }}</option>
-                                {% endfor %}
-                            {% else %}
-                                {% for group in groups %}
-                                    <optgroup label="{{ group.name }}">
-                                        {% for t in tutorialsByGroup[group.slug] ?? [] %}
-                                            <option value="{{ t.slug }}" {{ t.slug == selectedTutorialSlug ? 'selected' }}>{{ t.name }}</option>
-                                        {% endfor %}
-                                    </optgroup>
-                                {% endfor %}
-                            {% endif %}
-                        </select>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-12">
-                <div class="form-group">
-                    <div class="col-md-3">
-                        <label for="emailField" class="control-label">Informe o endereço de e-mail</label>
-                    </div>
-                    <div class="col-md-9">
-                        <div class="input-group">
-                            <span class="input-group-addon"><i class="fa fa-envelope-o"></i></span>
-                            <input id="emailField" name="email" class="form-control" type="email" value="{{ selectedEmail }}">
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-12">
-                <button class="btn btn-success btn-generate btn-block" type="submit">
-                    <i class="fa fa-cogs"></i> Gerar tutorial
-                </button>
-            </div>
-        </form>
-    </div>
-    <div id="tutorialBox" class="col-md-12 hidden"></div>
-</div>
+{% block title %}Configuração de e-mail · Hostnet{% endblock %}
 
-<link rel="stylesheet" href="{{ asset('assets/lightbox/lightbox.css') }}">
-<script src="{{ asset('assets/lightbox/lightbox.min.js') }}"></script>
+{% block content %}
+<section class="hero">
+    <p class="hero-eyebrow">Guia de configuração</p>
+    <h1>Configure seu <em>e-mail.</em></h1>
+    <p class="hero-lead">Tutoriais passo-a-passo para clientes em mobile, desktop e webmail. Selecione o seu programa e informe seu endereço para receber instruções personalizadas.</p>
+</section>
+
+<form id="tutorial-form" class="form" method="post" action="{{ base_url }}/tutorial">
+    <input type="hidden" name="csrf_name" value="{{ csrf.name }}">
+    <input type="hidden" name="csrf_value" value="{{ csrf.value }}">
+
+    <div class="field">
+        <label class="field-label" data-step="01" for="tutorialSelector">Tutorial</label>
+        <div class="select-wrap">
+            <select id="tutorialSelector" name="tutorial" class="control" required>
+                <option value="" disabled hidden {{ selectedTutorialSlug == '' ? 'selected' }}>Selecione um cliente de e-mail…</option>
+                {% if isMobile %}
+                    {% for t in tutorials %}
+                        <option value="{{ t.slug }}" {{ t.slug == selectedTutorialSlug ? 'selected' }}>{{ t.name }}</option>
+                    {% endfor %}
+                {% else %}
+                    {% for group in groups %}
+                        <optgroup label="{{ group.name }}">
+                            {% for t in tutorialsByGroup[group.slug] ?? [] %}
+                                <option value="{{ t.slug }}" {{ t.slug == selectedTutorialSlug ? 'selected' }}>{{ t.name }}</option>
+                            {% endfor %}
+                        </optgroup>
+                    {% endfor %}
+                {% endif %}
+            </select>
+        </div>
+    </div>
+
+    <div class="field">
+        <label class="field-label" data-step="02" for="emailField">Endereço de e-mail</label>
+        <div class="input-wrap">
+            <span class="icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="5" width="18" height="14" rx="2"/>
+                    <path d="m3 7 9 6 9-6"/>
+                </svg>
+            </span>
+            <input id="emailField" name="email" type="email" class="control" value="{{ selectedEmail }}" placeholder="seu-usuario@seudominio.com.br" required autocomplete="email" inputmode="email">
+        </div>
+    </div>
+
+    <button type="submit" class="btn">
+        <span>Gerar tutorial</span>
+        <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+        </svg>
+    </button>
+</form>
+
+<section id="tutorial-result" class="result" aria-live="polite" aria-label="Resultado do tutorial"></section>
 {% endblock %}
