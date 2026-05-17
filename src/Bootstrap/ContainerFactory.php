@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace EmailConfig\Bootstrap;
@@ -25,7 +26,9 @@ final class ContainerFactory
             PDO::class => static function (Config $c): PDO {
                 $dsn = sprintf(
                     'mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
-                    $c->dbHost(), $c->dbPort(), $c->dbName()
+                    $c->dbHost(),
+                    $c->dbPort(),
+                    $c->dbName()
                 );
                 return new PDO($dsn, $c->dbUser(), $c->dbPass(), [
                     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
@@ -73,7 +76,11 @@ final class ContainerFactory
                 \Twig\Environment $twig,
                 Config $c,
             ) => new \EmailConfig\Controller\HomeController(
-                $t, $g, $m, $twig, $c->baseUrl(),
+                $t,
+                $g,
+                $m,
+                $twig,
+                $c->baseUrl(),
             ),
             \EmailConfig\Controller\TutorialController::class => \DI\autowire(),
             \EmailConfig\Controller\AnalyticsController::class => \DI\autowire(),

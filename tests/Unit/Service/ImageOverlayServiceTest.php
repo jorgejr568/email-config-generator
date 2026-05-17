@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace EmailConfig\Tests\Unit\Service;
@@ -15,7 +16,7 @@ final class ImageOverlayServiceTest extends TestCase
     {
         $this->tmpDir = sys_get_temp_dir() . '/eco-overlay-' . uniqid();
         $this->originalsDir = $this->tmpDir . '/originals';
-        mkdir($this->originalsDir, 0777, true);
+        mkdir($this->originalsDir, 0o777, true);
 
         $img = imagecreatetruecolor(100, 50);
         imagefilledrectangle($img, 0, 0, 100, 50, imagecolorallocate($img, 255, 255, 255));

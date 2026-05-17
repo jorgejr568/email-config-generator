@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace EmailConfig\Controller;
@@ -20,7 +21,8 @@ final class TutorialController
         private readonly DomainChecker $domainChecker,
         private readonly LogRepository $logs,
         private readonly Environment $twig,
-    ) {}
+    ) {
+    }
 
     public function __invoke(ServerRequestInterface $req, ResponseInterface $res): ResponseInterface
     {

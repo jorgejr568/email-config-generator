@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace EmailConfig\Repository;
@@ -11,7 +12,8 @@ class LogRepository
     public function __construct(
         private readonly PDO $pdo,
         private readonly string $prefix,
-    ) {}
+    ) {
+    }
 
     public function record(string $email, int $tutorialId, string $ip): int
     {

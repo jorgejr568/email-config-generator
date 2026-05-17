@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace EmailConfig\Service;
@@ -10,7 +11,9 @@ use Twig\Error\LoaderError;
 
 class TutorialRenderer
 {
-    public function __construct(private readonly Environment $twig) {}
+    public function __construct(private readonly Environment $twig)
+    {
+    }
 
     public function render(Tutorial $tutorial, EmailAddress $email): string
     {

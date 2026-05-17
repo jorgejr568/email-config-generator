@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace EmailConfig\Repository;
@@ -11,7 +12,8 @@ class GroupRepository
     public function __construct(
         private readonly PDO $pdo,
         private readonly string $prefix,
-    ) {}
+    ) {
+    }
 
     /** @return list<TutorialGroup> */
     public function all(): array

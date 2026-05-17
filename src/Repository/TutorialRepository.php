@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace EmailConfig\Repository;
@@ -12,7 +13,8 @@ class TutorialRepository
     public function __construct(
         private readonly PDO $pdo,
         private readonly string $prefix,
-    ) {}
+    ) {
+    }
 
     public function exists(int $id): bool
     {

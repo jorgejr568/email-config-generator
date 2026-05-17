@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace EmailConfig\Service;
@@ -8,7 +9,8 @@ class ImageOverlayService
     public function __construct(
         private readonly string $originalsDir,
         private readonly string $generatedDir,
-    ) {}
+    ) {
+    }
 
     /**
      * @param list<array{text: string, x: int, y: int, font?: int, color?: array{0:int,1:int,2:int}}> $strings
@@ -34,7 +36,7 @@ class ImageOverlayService
         }
 
         if (!is_dir($this->generatedDir)) {
-            mkdir($this->generatedDir, 0775, true);
+            mkdir($this->generatedDir, 0o775, true);
         }
         $tmp = $this->generatedDir . '/tmp-' . bin2hex(random_bytes(8)) . '.png';
         imagepng($img, $tmp);

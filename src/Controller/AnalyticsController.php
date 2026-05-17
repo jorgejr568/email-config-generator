@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace EmailConfig\Controller;
@@ -13,7 +14,8 @@ final class AnalyticsController
     public function __construct(
         private readonly LogRepository $logs,
         private readonly AnalyticsRepository $analytics,
-    ) {}
+    ) {
+    }
 
     public function __invoke(ServerRequestInterface $req, ResponseInterface $res): ResponseInterface
     {

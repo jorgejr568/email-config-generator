@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace EmailConfig\Domain;
@@ -12,7 +13,8 @@ final readonly class EmailAddress
         public string $accountName,
         public string $accountUser,
         public string $contaId,
-    ) {}
+    ) {
+    }
 
     public static function fromString(string $raw): self
     {
