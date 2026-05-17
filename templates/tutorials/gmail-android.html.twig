@@ -1,0 +1,66 @@
+<p>Primeiramente, abra seu aplicativo do <b>GMail</b></p>
+<a href="{{ static_image(tutorialDir ~ '/img1.png') }}" data-lightbox="img"><img src="{{ static_image(tutorialDir ~ '/img1.png') }}"></a>
+
+<p>Na próxima tela, aperte no menu.</p>
+<a href="{{ static_image(tutorialDir ~ '/img2.png') }}" data-lightbox="img"><img src="{{ static_image(tutorialDir ~ '/img2.png') }}"></a>
+
+<p>Desça até encontrar a opção configurações.</p>
+<a href="{{ static_image(tutorialDir ~ '/img3.png') }}" data-lightbox="img"><img src="{{ static_image(tutorialDir ~ '/img3.png') }}"></a>
+
+<p>Na próxima tela, aperte em adicionar conta.</p>
+<a href="{{ static_image(tutorialDir ~ '/img4.png') }}" data-lightbox="img"><img src="{{ static_image(tutorialDir ~ '/img4.png') }}"></a>
+
+<p>Na próxima tela selecione a opção "Pessoal (IMAP/POP)"</p>
+<a href="{{ static_image(tutorialDir ~ '/img5.png') }}" data-lightbox="img"><img src="{{ static_image(tutorialDir ~ '/img5.png') }}"></a>
+
+<p>Na próxima tela será exibido para preencher o e-mail. Preencha com {{ email }} e logo após clique em "Configuração avançada".</p>
+<img src="{{ overlay(tutorialDir ~ '/img6.png', [{text: email, x: 39, y: 283}]) }}">
+
+<p>Na próxima tela escolha o servidor de entrada de acordo com as suas necessidades e clique em "Próximo".</p>
+<ul>
+    <li><b>IMAP</b>: Protocolo IMAP faz uma cópia de suas mensagens do servidor para seu dispositivo.</li>
+    <li><b>POP3</b>: Protocolo POP3 baixa e logo após remove todos as mensagens em seu servidor.</li>
+</ul>
+<p>No exemplo abaixo optei por <b>IMAP</b>.</p>
+<img src="{{ overlay(tutorialDir ~ '/img7.png', [{text: email, x: 9, y: 190, font: 5, color: [255,255,255]}]) }}">
+
+<p>Digite sua senha e clique em próximo.</p>
+<img src="{{ overlay(tutorialDir ~ '/img8.png', [{text: email, x: 9, y: 190, font: 5, color: [255,255,255]}]) }}">
+
+<p>Preencha os dados de seu servidor de entrada conforme mostra abaixo:</p>
+<ul>
+    <li>Nome de usuário: <b>{{ accountUser }}</b></li>
+    <li>Servidor: <b>mbox.{{ domain }}</b></li>
+    <li>Porta: <b>143</b></li>
+    <li>Tipo de segurança: <b>Nenhuma</b></li>
+</ul>
+<p>Após isso, clique em avançar</p>
+<img src="{{ overlay(tutorialDir ~ '/img9.png', [
+    {text: accountUser, x: 39, y: 135},
+    {text: 'mbox.' ~ domain, x: 39, y: 303}
+]) }}">
+
+<p>Preencha os dados de seu servidor de saída conforme mostra abaixo:</p>
+<ul>
+    <li>Servidor de saída: <b>smtp.{{ domain }}</b></li>
+    <li>Porta: <b>587</b></li>
+    <li>Exigir login: <b>Deixe marcado</b></li>
+    <li>Tipo de segurança: <b>Nenhuma</b></li>
+    <li>Nome de usuário: <b>{{ accountUser }}</b></li>
+</ul>
+<p>Após isso, clique em avançar</p>
+<img src="{{ overlay(tutorialDir ~ '/img10.png', [
+    {text: accountUser, x: 39, y: 133},
+    {text: 'smtp.' ~ domain, x: 39, y: 386}
+]) }}">
+
+<p>Esta próxima configuração é totalmente pessoal. Deixaremos a configuração padrão neste caso. Após personalizar as configurações de sua conta, clique em avançar.</p>
+<a href="{{ static_image(tutorialDir ~ '/img11.png') }}" data-lightbox="img"><img src="{{ static_image(tutorialDir ~ '/img11.png') }}"></a>
+
+<p>Preencha o nome para que identifique sua conta e o nome que será exibido em suas mensagens para que outras pessoas o identifiquem respectivamente.</p>
+<img src="{{ overlay(tutorialDir ~ '/img12.png', [
+    {text: contaId,     x: 39, y: 313},
+    {text: accountName, x: 39, y: 375}
+]) }}">
+
+<p>Pronto! Sua conta foi configurada com sucesso.</p>

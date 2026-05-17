@@ -1,0 +1,71 @@
+<style type="text/css">
+    .imgs33 img{
+        display: inline-block;
+    }
+    .imgs33{
+        width: 100%;
+    }
+</style>
+
+<p>Veja como é configurar seus e-mails personalizados da Hostnet  no Windows Phone. Siga os procedimentos abaixo:
+</p><p><br />
+    <strong>1:</strong> Em seu parelho  clique em <b>Iniciar</b> logo após em <b>Aplicativos</b>, selecione  Configurações.
+</p><img src="{{ static_image(tutorialDir ~ '/IMG1.png') }}"><p><br />
+    <p><strong>2: </strong> Clique em email+contas.</p><br>
+<img src="{{ static_image(tutorialDir ~ '/IMG2.png') }}"><p>
+    <strong>3:</strong> Clique em  Adicionar uma <b>Conta.</b>.<br>
+</p><img src="{{ static_image(tutorialDir ~ '/IMG3.png') }}"><p><br />
+    <p><strong>4:</strong> Clique em configuração avançada</p><br>
+<img src="{{ static_image(tutorialDir ~ '/IMG4.png') }}">    <p><strong>5:</strong> Digite seu  endereço de e-mail e senha:
+</p>
+<p>
+<ul><li><b> E-mail: </b>{{ email }}
+    </li></ul>
+<ul><li> <b>Senha:</b> Corresponde à senha da sua conta de email.
+    </li></ul>
+Logo após clique em <b>Próximo</b></p><br>
+    <img src="{{ overlay(tutorialDir ~ '/IMG5.png', [
+        {text: email,       x: 24, y: 123, font: 5},
+        {text: '**********', x: 24, y: 201, font: 5}
+    ]) }}"><p><br />
+
+</p>
+<p><br />
+    <strong>6:</strong> Selecione a opção <b>Webmail</b>.</p>
+<img src="{{ static_image(tutorialDir ~ '/IMG6.png') }}">
+<p><br />
+    <strong>7 : </strong> Especifique  as seguintes informações:
+</p><p>
+<ul><li><strong>Nome da conta:</strong>   {{ email }}
+    </li></ul>
+<ul><li><strong>Seu nome:</strong> {{ accountName }}
+    </li></ul>
+<ul><li><strong>Servidor de email de entrada:</strong> mbox.{{ domain }}
+    </li></ul>
+<ul><li><strong>Tipo de conta:</strong>   IMAP4.
+    </li></ul>
+<ul><li><strong>Nome de usuário:</strong> {{ accountUser }}
+    </li></ul>
+<ul><li><strong>Senha:</strong>   Corresponde à senha da sua conta de email.
+    </li></ul>
+<ul><li><strong>Servidor de email de saída (SMTP):</strong> smtp.{{ domain }}
+    </li></ul></p>
+<div class="imgs33" style='width: 100%'>
+<img src="{{ overlay(tutorialDir ~ '/IMG7.png', [
+        {text: email,            x: 24, y: 123, font: 5},
+        {text: accountName,      x: 24, y: 219, font: 5},
+        {text: 'mbox.' ~ domain, x: 24, y: 374, font: 5}
+    ]) }}">
+<img src="{{ overlay(tutorialDir ~ '/IMG8.png', [
+        {text: accountUser,      x: 24, y: 150, font: 5},
+        {text: 'smtp.' ~ domain, x: 24, y: 442, font: 5}
+    ]) }}">
+<img src="{{ overlay(tutorialDir ~ '/IMG9.png', [
+        {text: 'smtp.' ~ domain, x: 24, y: 181, font: 5}
+    ]) }}">
+</div>
+<p><br />
+</p><p><strong>8:</strong> Selecione <b>Entrar</b>.  Pronto! Sua conta de e-mail foi cadastrada com sucesso.
+</p><p><br />
+    <strong> * As instruções acima podem ser utilizadas nas versões do dispositivos Windows Phone 7, Windows Phone 7.5 e Windows Phone 8.</strong>
+</p>

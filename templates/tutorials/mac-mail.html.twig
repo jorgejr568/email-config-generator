@@ -1,0 +1,62 @@
+<p>Para configurar seu "Mac Mail", basta abrir o programa e acessar no menu a opção "<b>Arquivo</b>" >> "<b>Adicionar conta...</b>". <br /><br />
+</p><p><a href="https://wiki.hostnet.com.br/images/7/74/Mm-1.png" data-lightbox="img"><img src="https://wiki.hostnet.com.br/images/7/74/Mm-1.png"></a>
+</p><p>Na tela inicial de configuração você deve informar: <br />
+</p>
+<ul><li> <b>Nome completo:</b> Informe seu nome
+    </li><li> <b>Endereço de E-mail:</b> {{ email }}
+    </li><li> <b>Senha:</b> Informe a senha do seu e-mail <br /><br />
+    </li></ul>
+<p>Depois de preencher clique em "<b>Continuar</b>"<br /><br />
+</p><p><img src="{{ overlay(tutorialDir ~ '/Img1.png', [
+        {text: accountName, x: 293, y: 151},
+        {text: email,       x: 293, y: 177}
+    ]) }}">
+</p><p>Em Servidor de Correio de Entrada, preencha os campos:
+</p>
+<ul><li> <b>Tipo de conta:</b> Escolha a opção <b>IMAP</b> ou <b>POP3</b>. Recomendamos que escolha <b>IMAP</b> caso não tenha uma preferência.
+    </li><li> <b>Descrição:</b> É opcional.
+    </li><li> <b>Servidor de Correio de Entrada:</b> <b>mbox.{{ domain }}</b>
+    </li><li> <b>Nome de usuário:</b> <b>{{ accountUser }}</b>
+    </li><li> <b>Senha:</b> Digite a senha do seu e-mail.<br /><br />
+    </li></ul>
+<p>Depois de preencher clique em "<b>Continuar</b>"<br /><br />
+</p><p><img src="{{ overlay(tutorialDir ~ '/Img2.png', [
+        {text: 'mbox.' ~ domain, x: 355, y: 157},
+        {text: accountUser,      x: 355, y: 187}
+    ]) }}">
+</p><p>Aparecerá a seguinte mensagem: "O Mail não pode enviar a sua senha ao servidor de força segura. Deseja continuar sem uma senha segura?"<br />
+</p><p>Clique em "<b>Continuar</b>".<br /><br />
+</p><p><a href="https://wiki.hostnet.com.br/images/6/6c/Mm-4.png" data-lightbox="img"><img src="https://wiki.hostnet.com.br/images/6/6c/Mm-4.png"></a>
+</p><p>Em Servidor de Correio de Saída, preencha os campos:
+</p>
+<ul><li> <b>Descrição:</b> É opcional.
+    </li><li> <b>Servidor de Correio de Saída:</b>  <b>smtp.{{ domain }}</b>
+    </li><li> <b>Nome de usuário:</b> <b>{{ accountUser }}</b>
+    </li><li> <b>Senha:</b> Digite a senha do e-mail<br />
+    </li></ul>
+<p>Marque: "<b>Usar somente este servidor</b>" e "<b>Usar autenticação</b>".<br /><br />
+</p><p>Depois de preencher clique em "<b>Continuar</b>"<br /><br />
+</p><p><img src="{{ overlay(tutorialDir ~ '/Img3.png', [
+        {text: 'smtp.' ~ domain, x: 339, y: 115},
+        {text: accountUser,      x: 339, y: 193}
+    ]) }}">
+</p><p>Aparecerá novamente a seguinte mensagem: "O Mail não pode enviar a sua senha ao servidor de força segura. Deseja continuar sem uma senha segura?"<br />
+</p><p>Clique em "<b>Continuar</b>".<br /><br />
+</p><p>
+    <a href="https://wiki.hostnet.com.br/images/6/6c/Mm-4.png" data-lightbox="img"><img src="https://wiki.hostnet.com.br/images/6/6c/Mm-4.png"></a>
+</p><p>Será exibido o resumo das informações da conta criada. Apenas clique "<b>Criar</b>".<br /><br />
+</p><p><img src="{{ overlay(tutorialDir ~ '/Img4.png', [
+        {text: email,            x: 353, y: 83},
+        {text: accountName,      x: 353, y: 102},
+        {text: email,            x: 353, y: 120},
+        {text: accountUser,      x: 353, y: 142},
+        {text: 'mbox.' ~ domain, x: 353, y: 187},
+        {text: 'smtp.' ~ domain, x: 353, y: 254}
+    ]) }}">
+
+</p><p>Pronto seu <b>Mac Mail</b> está configurado para os servidores da <b>Hostnet</b>.<br /><br />
+</p><p><img src="{{ overlay(tutorialDir ~ '/Img5.png', [
+        {text: accountName ~ ',', x: 385, y: 128}
+    ]) }}">
+</p><p>Envie um e-mail para <b>suporte@hostnet.com.br</b> com o assunto teste para certificar que funcionou corretamente.
+</p>

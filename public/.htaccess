@@ -1,0 +1,18 @@
+# Slim 4 front-controller rewrites for Apache 2.4+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Allow direct access to existing files and directories (assets, etc.)
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Otherwise route through the front controller
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Forbid direct access to .ht* files
+<FilesMatch "^\.ht">
+    Require all denied
+</FilesMatch>

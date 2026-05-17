@@ -1,0 +1,37 @@
+<p>Abra o <b>Windows Live Mail</b> e clique na opção <b>Adicionar Conta de E-mail</b> exibida na lateral esquerda da tela.<br /><br />
+</p>
+<a href="https://wiki.hostnet.com.br/images/2/2d/W1.jpg" data-lightbox="img"><img src="https://wiki.hostnet.com.br/images/2/2d/W1.jpg"></a>
+<p>A janela <b>Adicionar Conta de E-mail</b> será exibida. Preencha os campos:<br />
+</p>
+<ul><li> <b>Endereço de E-mail</b>: {{ email }}
+    </li><li> <b>Senha</b>: Digite a senha do e-mail
+    </li><li> <b>Lembra senha</b>: Opcionalmente marque esta caixa
+    </li><li> <b>Nome para exibição</b>:  {{ accountName }}
+    </li><li> Marque a opção <b>Configurar definições do servidor manualmente para a conta de email</b> e em seguida clique em <b>Avançar</b>. <br /><br />
+    </li></ul>
+<img src="{{ overlay(tutorialDir ~ '/W2.png', [
+    {text: email,       x: 154, y: 76},
+    {text: accountName, x: 154, y: 223}
+]) }}"><p>Na nova janela preencha os campos:<br />
+</p>
+<ul><li> <b>Meu servidor de entrada de emails é um servidor</b>: Escolha a opção <b>IMAP</b> ou <b>POP3</b>. Recomendamos que escolha <b>IMAP</b> caso não tenha uma preferência;
+    </li><li> <b>Servidor de Entrada</b>:  mbox.{{ domain }}
+    </li><li> <b>Identificação de Logon (se diferente do endereço de email)</b>:  {{ accountUser }}
+    </li><li> Marque a opção <b>Meu servidor de saída requer autenticação</b> e em seguida clique em <b>Avançar</b>.<br /><br />
+    </li></ul>
+
+<img src="{{ overlay(tutorialDir ~ '/W3.png', [
+    {text: 'mbox.' ~ domain, x: 156, y: 122},
+    {text: accountUser,      x: 54,  y: 221},
+    {text: 'smtp.' ~ domain, x: 156, y: 269}
+]) }}">
+<p>Após inserir todas as informações e configurações conforme os exemplos acima, clique no botão <b>Concluir</b>.<br /><br />
+</p>
+<a href="https://wiki.hostnet.com.br/images/8/88/W4.jpg" data-lightbox="img"><img src="https://wiki.hostnet.com.br/images/8/88/W4.jpg"></a>
+
+<p>Na tela <b>Mostrar/Ocultar Pastas IMAP</b> serão apresentadas as pastas que ficarão disponíveis em seu <b>Windows Live Mail</b>. Clique no botão <b>Ok</b>.<br /><br />
+</p>
+<a href="https://wiki.hostnet.com.br/images/2/28/W5.jpg" data-lightbox="img"><img src="https://wiki.hostnet.com.br/images/2/28/W5.jpg"></a>
+
+<p>Voltando para a tela inicial do <b>Windows Live Mail</b>, podemos ver a opção de seu email. Ao clicar nela será apresentada a mensagem que o <b>Windows Live Mail</b> necessita baixar os emails, através do botão <b>Baixar</b>. Após isso, os e-mails serão baixados para seu computador.
+</p>
