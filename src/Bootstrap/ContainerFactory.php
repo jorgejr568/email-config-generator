@@ -40,7 +40,7 @@ final class ContainerFactory
                 $loader = new FilesystemLoader(__DIR__ . '/../../templates');
                 $cache = $c->debug() ? false : $c->twigCache();
                 if (is_string($cache) && !is_dir($cache)) {
-                    mkdir($cache, 0775, true);
+                    mkdir($cache, 0o775, true);
                 }
                 $twig = new Environment($loader, [
                     'cache' => $cache,
@@ -65,7 +65,7 @@ final class ContainerFactory
                 $logPath = $c->logPath();
                 $logDir = dirname($logPath);
                 if (!is_dir($logDir)) {
-                    mkdir($logDir, 0775, true);
+                    mkdir($logDir, 0o775, true);
                 }
                 $log = new Logger('app');
                 $log->pushHandler(new StreamHandler($logPath, Logger::DEBUG));
