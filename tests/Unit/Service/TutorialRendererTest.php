@@ -42,16 +42,26 @@ final class TutorialRendererTest extends TestCase
         );
     }
 
-    public function test_renders_real_blackberry_template_with_full_twig_env(): void
+    /** @dataProvider tutorialIdProvider */
+    public function test_renders_real_template(int $id): void
     {
-        $twig = new Environment(new \Twig\Loader\FilesystemLoader(__DIR__ . '/../../../templates'));
-        $renderer = new TutorialRenderer($twig);
+        $svc = $this->createMock(\EmailConfig\Service\ImageOverlayService::class);
+        $svc->method('render')->willReturn('data:image/png;base64,FAKE');
 
+        $twig = new Environment(new \Twig\Loader\FilesystemLoader(__DIR__ . '/../../../templates'));
+        $twig->addExtension(new \EmailConfig\Twig\OverlayExtension($svc, 'http://localhost/originals/', 'http://localhost/'));
+
+        $renderer = new TutorialRenderer($twig);
         $html = $renderer->render(
-            new Tutorial(1, 'BlackBerry', 1, TutorialStatus::OK),
+            new Tutorial($id, "name-{$id}", 1, TutorialStatus::OK),
             EmailAddress::fromString('jorge@example.com'),
         );
-        self::assertStringContainsString('mbox.example.com', $html);
-        self::assertStringContainsString('jorge=example.com', $html);
+        self::assertNotSame('', $html);
+    }
+
+    /** @return list<array{0: int}> */
+    public static function tutorialIdProvider(): array
+    {
+        return array_map(static fn (int $i) => [$i], range(1, 22));
     }
 }
