@@ -49,6 +49,19 @@ final class Config
         }
         return $prefix;
     }
+    public function dbDriver(): string
+    {
+        $driver = $this->env['DB_DRIVER'] ?? 'mysql';
+        if ($driver !== 'mysql' && $driver !== 'sqlite') {
+            throw new \RuntimeException("Invalid DB_DRIVER: {$driver} (must be 'mysql' or 'sqlite')");
+        }
+        return $driver;
+    }
+
+    public function dbPath(): string
+    {
+        return $this->resolvePath($this->requireString('DB_PATH'));
+    }
     public function originalsPath(): string
     {
         return $this->resolvePath($this->requireString('STORAGE_IMAGES_ORIGINALS'));

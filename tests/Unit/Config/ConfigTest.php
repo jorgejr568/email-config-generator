@@ -104,6 +104,56 @@ final class ConfigTest extends TestCase
         $config->dbTablePrefix();
     }
 
+    public function test_db_driver_defaults_to_mysql_when_unset(): void
+    {
+        $env = $this->validEnv();
+        unset($env['DB_DRIVER']);
+        $config = new Config($env);
+        self::assertSame('mysql', $config->dbDriver());
+    }
+
+    public function test_db_driver_accepts_mysql(): void
+    {
+        $env = $this->validEnv();
+        $env['DB_DRIVER'] = 'mysql';
+        self::assertSame('mysql', (new Config($env))->dbDriver());
+    }
+
+    public function test_db_driver_accepts_sqlite(): void
+    {
+        $env = $this->validEnv();
+        $env['DB_DRIVER'] = 'sqlite';
+        self::assertSame('sqlite', (new Config($env))->dbDriver());
+    }
+
+    public function test_db_driver_rejects_unknown(): void
+    {
+        $env = $this->validEnv();
+        $env['DB_DRIVER'] = 'pgsql';
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessageMatches('/DB_DRIVER/');
+        (new Config($env))->dbDriver();
+    }
+
+    public function test_db_path_returns_resolved_path(): void
+    {
+        $env = $this->validEnv();
+        $env['DB_PATH'] = 'var/db.sqlite';
+        $config = new Config($env, '/app');
+        self::assertSame('/app/var/db.sqlite', $config->dbPath());
+    }
+
+    public function test_db_path_throws_when_sqlite_driver_without_path(): void
+    {
+        $env = $this->validEnv();
+        $env['DB_DRIVER'] = 'sqlite';
+        unset($env['DB_PATH']);
+        $config = new Config($env);
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessageMatches('/DB_PATH/');
+        $config->dbPath();
+    }
+
     /** @return array<string, string> */
     private function validEnv(): array
     {
