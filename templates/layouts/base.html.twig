@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Configuração de e-mail{% endblock %}</title>
+    <link rel="stylesheet" href="{{ asset('assets/bootstrap/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/font-awesome/css/font-awesome.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/select2/select2.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/select2/select2-bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/sweetalert/sweet-alert.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/origin/css/style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12 text-center">
+            <a href="{{ base_url }}">
+                <img src="https://www.hostnet.com.br/wiki/skins/common/images/logo_hostnet_ori.png"
+                     alt="Hostnet" class="logo">
+            </a>
+        </div>
+    </div>
+    <div class="row">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+</div>
+<footer class="footer text-center well">
+    <p>&copy; 2000-{{ "now"|date("Y") }} Hostnet. Todos os direitos reservados.</p>
+</footer>
+
+<script src="{{ asset('assets/jquery/jquery.min.js') }}"></script>
+<script src="{{ asset('assets/bootstrap/js/bootstrap.min.js') }}"></script>
+<script src="{{ asset('assets/select2/select2.min.js') }}"></script>
+<script src="{{ asset('assets/select2/pt-BR.js') }}"></script>
+<script src="{{ asset('assets/sweetalert/sweet-alert.min.js') }}"></script>
+<script src="{{ asset('assets/origin/js/script.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,57 @@
+{% extends 'layouts/base.html.twig' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-10 col-md-offset-1">
+        <form id="tutorial-form" class="form-horizontal" method="post" action="{{ base_url }}/tutorial">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label for="tutorialSelector" class="control-label">Selecione o tutorial</label>
+                    </div>
+                    <div class="col-md-9">
+                        <select id="tutorialSelector" name="tutorial" class="form-control select2">
+                            <option></option>
+                            {% if isMobile %}
+                                {% for t in tutorials %}
+                                    <option value="{{ t.id }}" {{ t.id == selectedTutorialId ? 'selected' }}>{{ t.name }}</option>
+                                {% endfor %}
+                            {% else %}
+                                {% for group in groups %}
+                                    <optgroup label="{{ group.name }}">
+                                        {% for t in tutorialsByGroup[group.id] ?? [] %}
+                                            <option value="{{ t.id }}" {{ t.id == selectedTutorialId ? 'selected' }}>{{ t.name }}</option>
+                                        {% endfor %}
+                                    </optgroup>
+                                {% endfor %}
+                            {% endif %}
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <label for="emailField" class="control-label">Informe o endereço de e-mail</label>
+                    </div>
+                    <div class="col-md-9">
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="fa fa-envelope-o"></i></span>
+                            <input id="emailField" name="email" class="form-control" type="email" value="{{ selectedEmail }}">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <button class="btn btn-success btn-generate btn-block" type="submit">
+                    <i class="fa fa-cogs"></i> Gerar tutorial
+                </button>
+            </div>
+        </form>
+    </div>
+    <div id="tutorialBox" class="col-md-12 hidden"></div>
+</div>
+
+<link rel="stylesheet" href="{{ asset('assets/lightbox/lightbox.css') }}">
+<script src="{{ asset('assets/lightbox/lightbox.min.js') }}"></script>
+{% endblock %}
