@@ -27,6 +27,7 @@ class TutorialRenderer
                 'accountName' => $email->accountName,
                 'accountUser' => $email->accountUser,
                 'contaId' => $email->contaId,
+                'localPart' => $email->localPart,
             ]);
         } catch (LoaderError $e) {
             throw new \RuntimeException("Missing tutorial template: {$template}", previous: $e);

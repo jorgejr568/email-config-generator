@@ -17,7 +17,7 @@ final class TutorialRendererTest extends TestCase
     public function test_renders_with_email_context(): void
     {
         $twig = new Environment(new ArrayLoader([
-            'tutorials/4.html.twig' => 'name={{ accountName }} email={{ email }} user={{ accountUser }} tut={{ tutorial.name }} dir={{ tutorialDir }}',
+            'tutorials/4.html.twig' => 'name={{ accountName }} email={{ email }} user={{ accountUser }} tut={{ tutorial.name }} dir={{ tutorialDir }} local={{ localPart }}',
         ]));
         $renderer = new TutorialRenderer($twig);
 
@@ -27,7 +27,7 @@ final class TutorialRendererTest extends TestCase
         );
 
         self::assertSame(
-            'name=Jorge Junior email=jorge.junior@example.com user=jorge.junior=example.com tut=iPhone dir=4',
+            'name=Jorge Junior email=jorge.junior@example.com user=jorge.junior=example.com tut=iPhone dir=4 local=jorge.junior',
             $html,
         );
     }
