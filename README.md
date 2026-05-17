@@ -10,7 +10,7 @@ namespaced, Composer-autoloaded, test-covered application.
 - Slim Framework 4 (PSR-7 routing)
 - PHP-DI 7 (PSR-11 container)
 - Twig 3 (templating with autoescape)
-- PDO MySQL (parameterised queries, no ORM)
+- PDO (MySQL/MariaDB or SQLite, parameterised queries, no ORM)
 - vlucas/phpdotenv (env config)
 - Monolog (PSR-3 logging)
 - PHPUnit 10, PHPStan level 8, PHP-CS-Fixer (PSR-12)
@@ -23,13 +23,14 @@ namespaced, Composer-autoloaded, test-covered application.
 | `src/`           | PSR-4 `EmailConfig\` namespace.                              |
 | `src/Bootstrap/` | `App`, `ContainerFactory`.                                   |
 | `src/Config/`    | `Config` env accessor.                                       |
+| `src/Catalog/`   | `TutorialCatalog` — static map of 22 tutorials + 3 groups.   |
 | `src/Controller/`| `HomeController`, `TutorialController`, `AnalyticsController`.|
-| `src/Domain/`    | `EmailAddress`, `Tutorial`, `TutorialGroup`, `TutorialStatus`.|
-| `src/Repository/`| PDO repositories per table.                                  |
+| `src/Domain/`    | `EmailAddress`, `Tutorial`, `TutorialGroup`.                 |
+| `src/Repository/`| `LogRepository`, `AnalyticsRepository` (PDO, slim).          |
 | `src/Service/`   | `TutorialRenderer`, `ImageOverlayService`, `DomainChecker`, `MobileDetector`. |
 | `src/Twig/`      | `OverlayExtension` exposing `overlay()`, `static_image()`, `asset()`. |
-| `templates/`     | Twig templates (layouts, partials, one per tutorial).        |
-| `database/`      | `schema.sql`.                                                |
+| `templates/`     | Twig templates (layouts, partials, one `.html.twig` per tutorial slug). |
+| `database/`      | `schema.sql` (MySQL/MariaDB), `schema.sqlite.sql` (SQLite).  |
 | `storage/`       | Original tutorial images + generated tmp images.             |
 | `var/`           | Logs and Twig cache.                                         |
 | `tests/`         | PHPUnit unit + integration tests.                            |
@@ -130,11 +131,20 @@ composer cs-fix      # Auto-fix code style
 
 ## Adding a new tutorial
 
-1. `INSERT` a row into `CE_tutoriais` with the new id `N` and `status='OK'`.
-2. Drop the original PNG screenshots under `public/assets/originals/N/`.
-3. Create `templates/tutorials/N.html.twig` using `{{ email }}`, `{{ domain }}`, etc.,
-   plus `{{ static_image(...) }}` for plain screenshots and `{{ overlay(...) }}` for
-   ones with rendered text. Existing templates 2 and 4 are good references.
+The tutorial catalog is static — no DB migration needed. To add a new tutorial:
+
+1. Add an entry to the `TUTORIALS` const in `src/Catalog/TutorialCatalog.php`, e.g.:
+   ```php
+   ['slug' => 'thunderbird-flatpak', 'name' => 'Mozilla Thunderbird (Flatpak)', 'groupSlug' => 'desktop'],
+   ```
+   The `groupSlug` must match one of the three groups (`mobile`, `desktop`, `webmail`).
+2. Drop the original PNG/JPG screenshots under `public/assets/originals/<slug>/`.
+3. Create `templates/tutorials/<slug>.html.twig` using `{{ email }}`, `{{ domain }}`,
+   `{{ accountName }}`, `{{ accountUser }}`, `{{ contaId }}`, `{{ localPart }}` for
+   text interpolation, plus `{{ static_image(tutorialDir ~ '/imgN.png') }}` for plain
+   screenshots and `{{ overlay(tutorialDir ~ '/imgN.png', [{text, x, y}]) }}` for ones
+   with rendered text. Existing templates `iphone-imap.html.twig` (heavy image overlays)
+   and `blackberry.html.twig` (text-only) are good references.
 
 ## License
 
