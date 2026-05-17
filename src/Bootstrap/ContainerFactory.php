@@ -46,6 +46,14 @@ final class ContainerFactory
                 $log->pushHandler(new StreamHandler($c->logPath(), Logger::DEBUG));
                 return $log;
             },
+            \EmailConfig\Repository\TutorialRepository::class => static fn (Config $c, PDO $p) =>
+                new \EmailConfig\Repository\TutorialRepository($p, $c->dbTablePrefix()),
+            \EmailConfig\Repository\GroupRepository::class => static fn (Config $c, PDO $p) =>
+                new \EmailConfig\Repository\GroupRepository($p, $c->dbTablePrefix()),
+            \EmailConfig\Repository\LogRepository::class => static fn (Config $c, PDO $p) =>
+                new \EmailConfig\Repository\LogRepository($p, $c->dbTablePrefix()),
+            \EmailConfig\Repository\AnalyticsRepository::class => static fn (Config $c, PDO $p) =>
+                new \EmailConfig\Repository\AnalyticsRepository($p, $c->dbTablePrefix()),
         ]);
         return $builder->build();
     }
