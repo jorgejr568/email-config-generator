@@ -54,6 +54,13 @@ final class ContainerFactory
                 ));
                 return $twig;
             },
+            \Slim\Csrf\Guard::class => static function (\Psr\Container\ContainerInterface $c): \Slim\Csrf\Guard {
+                if (session_status() !== PHP_SESSION_ACTIVE) {
+                    session_start();
+                }
+                $responseFactory = (new \Slim\Psr7\Factory\ResponseFactory());
+                return new \Slim\Csrf\Guard($responseFactory);
+            },
             LoggerInterface::class => static function (Config $c): LoggerInterface {
                 $logPath = $c->logPath();
                 $logDir = dirname($logPath);

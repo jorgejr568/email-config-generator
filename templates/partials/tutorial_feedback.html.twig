@@ -5,6 +5,8 @@
             <label><input type="radio" name="util" value="true"> Sim&nbsp;&nbsp;&nbsp;</label>
             <label><input type="radio" name="util" value="false"> Não</label>
             <input type="hidden" name="log" value="{{ logHash }}">
+            <input type="hidden" name="{{ csrf.nameKey }}" value="{{ csrf.name }}">
+            <input type="hidden" name="{{ csrf.valueKey }}" value="{{ csrf.value }}">
         </form>
     </div>
 </div>

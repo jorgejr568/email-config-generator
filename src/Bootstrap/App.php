@@ -28,6 +28,7 @@ final class App
             logErrorDetails: true,
         );
         $app->addBodyParsingMiddleware();
+        $app->add($container->get(\Slim\Csrf\Guard::class));
 
         $app->get('/', HomeController::class);
         $app->post('/tutorial', TutorialController::class);

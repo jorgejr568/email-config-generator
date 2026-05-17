@@ -97,7 +97,11 @@ final class TutorialControllerTest extends TestCase
         return (new ServerRequestFactory())
             ->createServerRequest('POST', '/tutorial')
             ->withParsedBody($body)
-            ->withHeader('X-Forwarded-For', '10.0.0.5');
+            ->withHeader('X-Forwarded-For', '10.0.0.5')
+            ->withAttribute('csrf_name_key', 'csrf_name')
+            ->withAttribute('csrf_value_key', 'csrf_value')
+            ->withAttribute('csrf_name', 'fixture-name')
+            ->withAttribute('csrf_value', 'fixture-value');
     }
 
     private function makeController(bool $tutorialExists, bool $domainResolves, string $renderHtml): TutorialController

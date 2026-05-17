@@ -45,7 +45,11 @@ final class HomeControllerTest extends TestCase
         $request = (new ServerRequestFactory())
             ->createServerRequest('GET', '/?tutorial=10&email=foo@bar.com')
             ->withQueryParams(['tutorial' => '10', 'email' => 'foo@bar.com'])
-            ->withHeader('User-Agent', 'Macintosh');
+            ->withHeader('User-Agent', 'Macintosh')
+            ->withAttribute('csrf_name_key', 'csrf_name')
+            ->withAttribute('csrf_value_key', 'csrf_value')
+            ->withAttribute('csrf_name', 'fixture-name')
+            ->withAttribute('csrf_value', 'fixture-value');
         $response = $controller(
             $request,
             (new ResponseFactory())->createResponse(),
@@ -79,7 +83,11 @@ final class HomeControllerTest extends TestCase
         $controller = new HomeController($tutRepo, $groupRepo, $detector, $twig, 'http://localhost');
         $request = (new ServerRequestFactory())
             ->createServerRequest('GET', '/')
-            ->withHeader('User-Agent', 'Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) Mobile/15E148');
+            ->withHeader('User-Agent', 'Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) Mobile/15E148')
+            ->withAttribute('csrf_name_key', 'csrf_name')
+            ->withAttribute('csrf_value_key', 'csrf_value')
+            ->withAttribute('csrf_name', 'fixture-name')
+            ->withAttribute('csrf_value', 'fixture-value');
 
         $response = $controller($request, (new ResponseFactory())->createResponse());
 

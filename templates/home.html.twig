@@ -4,6 +4,8 @@
 <div class="row">
     <div class="col-md-10 col-md-offset-1">
         <form id="tutorial-form" class="form-horizontal" method="post" action="{{ base_url }}/tutorial">
+            <input type="hidden" name="{{ csrf.nameKey }}" value="{{ csrf.name }}">
+            <input type="hidden" name="{{ csrf.valueKey }}" value="{{ csrf.value }}">
             <div class="col-md-12">
                 <div class="form-group">
                     <div class="col-md-3">
