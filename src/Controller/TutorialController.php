@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace EmailConfig\Controller;
 
+use EmailConfig\Catalog\TutorialCatalog;
 use EmailConfig\Domain\EmailAddress;
 use EmailConfig\Repository\LogRepository;
-use EmailConfig\Repository\TutorialRepository;
 use EmailConfig\Service\DomainChecker;
 use EmailConfig\Service\TutorialRenderer;
 use Psr\Http\Message\ResponseInterface;
@@ -16,7 +16,7 @@ use Twig\Environment;
 final class TutorialController
 {
     public function __construct(
-        private readonly TutorialRepository $tutorials,
+        private readonly TutorialCatalog $catalog,
         private readonly TutorialRenderer $renderer,
         private readonly DomainChecker $domainChecker,
         private readonly LogRepository $logs,
@@ -28,17 +28,17 @@ final class TutorialController
     {
         $body = (array) $req->getParsedBody();
         $rawEmail = (string) ($body['email'] ?? '');
-        $rawTut = (string) ($body['tutorial'] ?? '');
+        $rawSlug = (string) ($body['tutorial'] ?? '');
 
         if (!filter_var($rawEmail, FILTER_VALIDATE_EMAIL)) {
             return $this->alert($res, 'E-mail inválido');
         }
-        if ($rawTut === '') {
+        if ($rawSlug === '') {
             return $this->alert($res, 'Favor selecionar um tutorial');
         }
 
-        $tutorialId = (int) $rawTut;
-        if (!$this->tutorials->exists($tutorialId)) {
+        $tutorial = $this->catalog->findBySlug($rawSlug);
+        if ($tutorial === null) {
             return $this->alert($res, 'Tutorial inexistente');
         }
 
@@ -52,13 +52,8 @@ final class TutorialController
             );
         }
 
-        $tutorial = $this->tutorials->find($tutorialId);
-        if ($tutorial === null) {
-            return $this->alert($res, 'Tutorial inexistente');
-        }
-
         $ip = $this->clientIp($req);
-        $logId = $this->logs->record($email->address, $tutorial->id, $ip);
+        $logId = $this->logs->record($email->address, $tutorial->slug, $ip);
 
         $rendered = $this->renderer->render($tutorial, $email);
         $feedback = $this->twig->render('partials/tutorial_feedback.html.twig', [

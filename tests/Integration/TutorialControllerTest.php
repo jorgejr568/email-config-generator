@@ -4,11 +4,9 @@ declare(strict_types=1);
 
 namespace EmailConfig\Tests\Integration;
 
+use EmailConfig\Catalog\TutorialCatalog;
 use EmailConfig\Controller\TutorialController;
-use EmailConfig\Domain\Tutorial;
-use EmailConfig\Domain\TutorialStatus;
 use EmailConfig\Repository\LogRepository;
-use EmailConfig\Repository\TutorialRepository;
 use EmailConfig\Service\DomainChecker;
 use EmailConfig\Service\TutorialRenderer;
 use PHPUnit\Framework\TestCase;
@@ -21,23 +19,17 @@ final class TutorialControllerTest extends TestCase
 {
     public function test_invalid_email_returns_alert(): void
     {
-        $controller = $this->makeController(
-            tutorialExists: true,
-            domainResolves: true,
-            renderHtml: 'TUTORIAL_HTML',
-        );
-
+        $controller = $this->makeController(domainResolves: true, renderHtml: 'TUTORIAL_HTML');
         $response = $controller(
-            $this->postRequest(['email' => 'not-an-email', 'tutorial' => '4']),
+            $this->postRequest(['email' => 'not-an-email', 'tutorial' => 'iphone-imap']),
             (new ResponseFactory())->createResponse(),
         );
-
         self::assertStringContainsString('E-mail inv', (string) $response->getBody());
     }
 
     public function test_missing_tutorial_returns_alert(): void
     {
-        $controller = $this->makeController(true, true, 'X');
+        $controller = $this->makeController(true, 'X');
         $response = $controller(
             $this->postRequest(['email' => 'a@b.com']),
             (new ResponseFactory())->createResponse(),
@@ -47,9 +39,9 @@ final class TutorialControllerTest extends TestCase
 
     public function test_unknown_tutorial_returns_alert(): void
     {
-        $controller = $this->makeController(false, true, 'X');
+        $controller = $this->makeController(true, 'X');
         $response = $controller(
-            $this->postRequest(['email' => 'a@b.com', 'tutorial' => '999']),
+            $this->postRequest(['email' => 'a@b.com', 'tutorial' => 'not-a-real-slug']),
             (new ResponseFactory())->createResponse(),
         );
         self::assertStringContainsString('Tutorial inexistente', (string) $response->getBody());
@@ -57,39 +49,68 @@ final class TutorialControllerTest extends TestCase
 
     public function test_dns_failure_returns_dns_alert(): void
     {
-        $controller = $this->makeController(true, false, 'X');
+        $controller = $this->makeController(false, 'X');
         $response = $controller(
-            $this->postRequest(['email' => 'a@b.com', 'tutorial' => '4']),
+            $this->postRequest(['email' => 'a@b.com', 'tutorial' => 'iphone-imap']),
             (new ResponseFactory())->createResponse(),
         );
         $body = (string) $response->getBody();
         self::assertStringContainsString('DNS', $body);
-        // Structured-alert assertions: domain rendered escaped (no <a> tags from the controller)
         self::assertStringContainsString('https://reports.internic.net/cgi/whois?whois_nic=b.com', $body);
         self::assertStringNotContainsString('<script', $body);
     }
 
     public function test_dns_alert_body_contains_no_script_tags(): void
     {
-        $controller = $this->makeController(true, false, 'X');
+        $controller = $this->makeController(false, 'X');
         $response = $controller(
-            $this->postRequest(['email' => 'user@example.com', 'tutorial' => '4']),
+            $this->postRequest(['email' => 'user@example.com', 'tutorial' => 'iphone-imap']),
             (new ResponseFactory())->createResponse(),
         );
-        $body = (string) $response->getBody();
-        self::assertStringNotContainsString('<script>', $body);
+        self::assertStringNotContainsString('<script>', (string) $response->getBody());
     }
 
     public function test_success_renders_tutorial_and_feedback(): void
     {
-        $controller = $this->makeController(true, true, 'TUTORIAL_BODY');
+        $controller = $this->makeController(true, 'TUTORIAL_BODY');
         $response = $controller(
-            $this->postRequest(['email' => 'a@b.com', 'tutorial' => '4']),
+            $this->postRequest(['email' => 'a@b.com', 'tutorial' => 'iphone-imap']),
             (new ResponseFactory())->createResponse(),
         );
         $body = (string) $response->getBody();
         self::assertStringContainsString('TUTORIAL_BODY', $body);
         self::assertStringContainsString('logHash=', $body);
+    }
+
+    public function test_success_logs_with_tutorial_slug(): void
+    {
+        $this->markTestSkipped('Awaiting LogRepository::record() signature update in Task 8');
+
+        $catalog = new TutorialCatalog();
+
+        $domain = $this->createMock(DomainChecker::class);
+        $domain->method('resolves')->willReturn(true);
+
+        $renderer = $this->createMock(TutorialRenderer::class);
+        $renderer->method('render')->willReturn('OK');
+
+        $logs = $this->createMock(LogRepository::class);
+        $logs->expects(self::once())
+            ->method('record')
+            ->with('a@b.com', 'iphone-imap', '10.0.0.5')
+            ->willReturn(42);
+
+        $twig = new Environment(new ArrayLoader([
+            'partials/alert.html.twig' => '',
+            'partials/tutorial_feedback.html.twig' => 'logHash={{ logHash }}',
+        ]));
+
+        $controller = new TutorialController($catalog, $renderer, $domain, $logs, $twig);
+        $response = $controller(
+            $this->postRequest(['email' => 'a@b.com', 'tutorial' => 'iphone-imap']),
+            (new ResponseFactory())->createResponse(),
+        );
+        self::assertStringContainsString('logHash=', (string) $response->getBody());
     }
 
     private function postRequest(array $body): \Psr\Http\Message\ServerRequestInterface
@@ -102,11 +123,9 @@ final class TutorialControllerTest extends TestCase
             ->withAttribute('csrf_value', 'fixture-value');
     }
 
-    private function makeController(bool $tutorialExists, bool $domainResolves, string $renderHtml): TutorialController
+    private function makeController(bool $domainResolves, string $renderHtml): TutorialController
     {
-        $tutRepo = $this->createMock(TutorialRepository::class);
-        $tutRepo->method('exists')->willReturn($tutorialExists);
-        $tutRepo->method('find')->willReturn(new Tutorial(4, 'iPhone', 1, TutorialStatus::OK));
+        $catalog = new TutorialCatalog();
 
         $domain = $this->createMock(DomainChecker::class);
         $domain->method('resolves')->willReturn($domainResolves);
@@ -124,6 +143,6 @@ final class TutorialControllerTest extends TestCase
             'partials/tutorial_feedback.html.twig' => 'logHash={{ logHash }}',
         ]));
 
-        return new TutorialController($tutRepo, $renderer, $domain, $logs, $twig);
+        return new TutorialController($catalog, $renderer, $domain, $logs, $twig);
     }
 }
