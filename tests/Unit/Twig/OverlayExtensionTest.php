@@ -22,7 +22,7 @@ final class OverlayExtensionTest extends TestCase
         $twig = new Environment(new ArrayLoader([
             'view' => '{{ overlay("Img1.png", [{text: "foo", x: 1, y: 2}]) }}',
         ]));
-        $twig->addExtension(new OverlayExtension($service, 'http://localhost/assets/originals/'));
+        $twig->addExtension(new OverlayExtension($service, 'http://localhost/assets/originals/', 'http://localhost/'));
 
         self::assertSame('data:image/png;base64,XYZ', $twig->render('view'));
     }
@@ -33,8 +33,19 @@ final class OverlayExtensionTest extends TestCase
         $twig = new Environment(new ArrayLoader([
             'view' => '{{ static_image("3/img1.png") }}',
         ]));
-        $twig->addExtension(new OverlayExtension($service, 'http://localhost/assets/originals/'));
+        $twig->addExtension(new OverlayExtension($service, 'http://localhost/assets/originals/', 'http://localhost/'));
 
         self::assertSame('http://localhost/assets/originals/3/img1.png', $twig->render('view'));
+    }
+
+    public function test_asset_returns_base_url_path(): void
+    {
+        $service = $this->createMock(ImageOverlayService::class);
+        $twig = new Environment(new ArrayLoader([
+            'view' => '{{ asset("assets/foo.css") }}',
+        ]));
+        $twig->addExtension(new OverlayExtension($service, 'http://localhost/assets/originals/', 'http://localhost/'));
+
+        self::assertSame('http://localhost/assets/foo.css', $twig->render('view'));
     }
 }

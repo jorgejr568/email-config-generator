@@ -6,7 +6,7 @@ namespace EmailConfig\Repository;
 use EmailConfig\Domain\TutorialGroup;
 use PDO;
 
-final class GroupRepository
+class GroupRepository
 {
     public function __construct(
         private readonly PDO $pdo,

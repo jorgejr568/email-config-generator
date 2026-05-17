@@ -43,6 +43,7 @@ final class ContainerFactory
                 $twig->addExtension(new \EmailConfig\Twig\OverlayExtension(
                     $svc,
                     rtrim($c->baseUrl(), '/') . '/assets/originals/',
+                    $c->baseUrl(),
                 ));
                 return $twig;
             },

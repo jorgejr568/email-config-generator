@@ -7,7 +7,7 @@ use EmailConfig\Domain\Tutorial;
 use EmailConfig\Domain\TutorialStatus;
 use PDO;
 
-final class TutorialRepository
+class TutorialRepository
 {
     public function __construct(
         private readonly PDO $pdo,

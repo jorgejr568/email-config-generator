@@ -12,6 +12,7 @@ final class OverlayExtension extends AbstractExtension
     public function __construct(
         private readonly ImageOverlayService $service,
         private readonly string $publicOriginalsUrl,
+        private readonly string $baseUrl,
     ) {}
 
     /** @return list<TwigFunction> */
@@ -23,6 +24,9 @@ final class OverlayExtension extends AbstractExtension
             ),
             new TwigFunction('static_image', fn (string $rel): string =>
                 rtrim($this->publicOriginalsUrl, '/') . '/' . ltrim($rel, '/'),
+            ),
+            new TwigFunction('asset', fn (string $path): string =>
+                rtrim($this->baseUrl, '/') . '/' . ltrim($path, '/'),
             ),
         ];
     }
