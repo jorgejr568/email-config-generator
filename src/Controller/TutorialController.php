@@ -110,13 +110,13 @@ final class TutorialController
         $tld = substr(strrchr($domain, '.') ?: '.', 1);
         $whois = match ($tld) {
             'br' => 'https://registro.br/cgi-bin/whois/?qr=' . urlencode($domain),
-            'rio' => 'http://whois.nic.rio/',
-            default => 'http://reports.internic.net/cgi/whois?whois_nic=' . urlencode($domain) . '&type=domain',
+            'rio' => 'https://whois.nic.rio/',
+            default => 'https://reports.internic.net/cgi/whois?whois_nic=' . urlencode($domain) . '&type=domain',
         };
         return [
             ['label' => 'Seu domínio não está registrado', 'href' => $whois],
             ['label' => 'Seu domínio está registrado, porém seus DNS não apontam para a Hostnet', 'href' => $whois],
-            ['label' => 'Houve uma alteração recente de DNS, e a propagação ainda não foi feita', 'href' => 'http://www.hostnet.com.br/wiki/index.php/DNS#Propaga.C3.A7.C3.A3o_de_DNS:'],
+            ['label' => 'Houve uma alteração recente de DNS, e a propagação ainda não foi feita', 'href' => 'https://www.hostnet.com.br/wiki/index.php/DNS#Propaga.C3.A7.C3.A3o_de_DNS:'],
         ];
     }
 

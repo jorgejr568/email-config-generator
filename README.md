@@ -119,7 +119,7 @@ composer cs-fix      # Auto-fix code style
 ## Adding a new tutorial
 
 1. `INSERT` a row into `CE_tutoriais` with the new id `N` and `status='OK'`.
-2. Drop the original PNG screenshots under `storage/images/originals/N/`.
+2. Drop the original PNG screenshots under `public/assets/originals/N/`.
 3. Create `templates/tutorials/N.html.twig` using `{{ email }}`, `{{ domain }}`, etc.,
    plus `{{ static_image(...) }}` for plain screenshots and `{{ overlay(...) }}` for
    ones with rendered text. Existing templates 2 and 4 are good references.

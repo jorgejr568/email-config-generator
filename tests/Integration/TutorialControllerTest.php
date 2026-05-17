@@ -65,7 +65,7 @@ final class TutorialControllerTest extends TestCase
         $body = (string) $response->getBody();
         self::assertStringContainsString('DNS', $body);
         // Structured-alert assertions: domain rendered escaped (no <a> tags from the controller)
-        self::assertStringContainsString('http://reports.internic.net/cgi/whois?whois_nic=b.com', $body);
+        self::assertStringContainsString('https://reports.internic.net/cgi/whois?whois_nic=b.com', $body);
         self::assertStringNotContainsString('<script', $body);
     }
 
