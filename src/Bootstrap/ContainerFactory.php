@@ -66,6 +66,18 @@ final class ContainerFactory
                 new \EmailConfig\Service\DomainChecker(),
             \EmailConfig\Service\MobileDetector::class => static fn () =>
                 new \EmailConfig\Service\MobileDetector(),
+            \EmailConfig\Controller\HomeController::class => static fn (
+                \EmailConfig\Repository\TutorialRepository $t,
+                \EmailConfig\Repository\GroupRepository $g,
+                \EmailConfig\Service\MobileDetector $m,
+                \Twig\Environment $twig,
+                Config $c,
+            ) => new \EmailConfig\Controller\HomeController(
+                $t, $g, $m, $twig, $c->baseUrl(),
+            ),
+            \EmailConfig\Controller\TutorialController::class => \DI\autowire(),
+            \EmailConfig\Controller\AnalyticsController::class => \DI\autowire(),
+            \EmailConfig\Service\TutorialRenderer::class => \DI\autowire(),
         ]);
         return $builder->build();
     }
