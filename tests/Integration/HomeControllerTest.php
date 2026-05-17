@@ -40,7 +40,7 @@ final class HomeControllerTest extends TestCase
             'home.html.twig' => 'groups={{ groups|length }} iPhoneListed={{ "iPhone" in tutorialsByGroup[1]|map(t => t.name) ? "yes" : "no" }} email={{ selectedEmail }} selected={{ selectedTutorialId }}',
         ]));
 
-        $controller = new HomeController($tutRepo, $groupRepo, $detector, $twig, 'http://localhost', '');
+        $controller = new HomeController($tutRepo, $groupRepo, $detector, $twig, 'http://localhost');
         $request = (new ServerRequestFactory())
             ->createServerRequest('GET', '/?tutorial=10&email=foo@bar.com')
             ->withQueryParams(['tutorial' => '10', 'email' => 'foo@bar.com'])
@@ -55,5 +55,36 @@ final class HomeControllerTest extends TestCase
         self::assertStringContainsString('iPhoneListed=yes', $body);
         self::assertStringContainsString('email=foo@bar.com', $body);
         self::assertStringContainsString('selected=10', $body);
+    }
+
+    public function test_renders_flat_tutorial_list_for_mobile(): void
+    {
+        $groupRepo = $this->createMock(GroupRepository::class);
+        $groupRepo->method('all')->willReturn([]);
+
+        $tutRepo = $this->createMock(TutorialRepository::class);
+        $tutRepo->method('published')->willReturn([
+            new Tutorial(10, 'iPhone', 1, TutorialStatus::OK),
+            new Tutorial(20, 'Android Gmail', 1, TutorialStatus::OK),
+        ]);
+
+        $detector = $this->createMock(MobileDetector::class);
+        $detector->method('isMobile')->willReturn(true);
+
+        $twig = new Environment(new ArrayLoader([
+            'home.html.twig' => 'mobile={{ isMobile ? "yes" : "no" }} groups={{ groups|length }} flat={{ tutorials|map(t => t.name)|join(",") }}',
+        ]));
+
+        $controller = new HomeController($tutRepo, $groupRepo, $detector, $twig, 'http://localhost');
+        $request = (new ServerRequestFactory())
+            ->createServerRequest('GET', '/')
+            ->withHeader('User-Agent', 'Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) Mobile/15E148');
+
+        $response = $controller($request, (new ResponseFactory())->createResponse());
+
+        $body = (string) $response->getBody();
+        self::assertStringContainsString('mobile=yes', $body);
+        self::assertStringContainsString('groups=0', $body);
+        self::assertStringContainsString('flat=iPhone,Android Gmail', $body);
     }
 }

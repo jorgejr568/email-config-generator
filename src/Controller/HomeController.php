@@ -18,7 +18,6 @@ final class HomeController
         private readonly MobileDetector $detector,
         private readonly Environment $twig,
         private readonly string $baseUrl,
-        private readonly string $assetsBase,
     ) {}
 
     public function __invoke(ServerRequestInterface $req, ResponseInterface $res): ResponseInterface
@@ -35,7 +34,6 @@ final class HomeController
 
         $html = $this->twig->render('home.html.twig', [
             'base_url' => rtrim($this->baseUrl, '/'),
-            'assets_base' => $this->assetsBase,
             'isMobile' => $isMobile,
             'groups' => $groups,
             'tutorialsByGroup' => $tutorialsByGroup,
