@@ -24,6 +24,19 @@ final class ContainerFactory
         $builder->addDefinitions([
             Config::class => static fn () => new Config($env, $appRoot),
             PDO::class => static function (Config $c): PDO {
+                if ($c->dbDriver() === 'sqlite') {
+                    $dbPath = $c->dbPath();
+                    $dbDir = dirname($dbPath);
+                    if (!is_dir($dbDir)) {
+                        mkdir($dbDir, 0o775, true);
+                    }
+                    $pdo = new PDO('sqlite:' . $dbPath, null, null, [
+                        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                    ]);
+                    $pdo->exec('PRAGMA foreign_keys = ON');
+                    return $pdo;
+                }
                 $dsn = sprintf(
                     'mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
                     $c->dbHost(),
