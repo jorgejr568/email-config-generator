@@ -52,12 +52,24 @@ namespaced, Composer-autoloaded, test-covered application.
 ```bash
 composer install
 cp .env.example .env
-# Edit .env with your local DB credentials.
-mysql -u root -p < database/schema.sql
+mkdir -p var
+sqlite3 var/db.sqlite < database/schema.sqlite.sql
 php -S 127.0.0.1:8000 -t public/
 ```
 
+If `sqlite3` is not installed, initialize the DB via PHP instead:
+
+```bash
+php -r 'foreach (preg_split("/;\s*\n/", trim(file_get_contents("database/schema.sqlite.sql"), "; \t\n\r"), -1, PREG_SPLIT_NO_EMPTY) as $stmt) { (new PDO("sqlite:var/db.sqlite"))->exec($stmt); }'
+```
+
 Then visit http://127.0.0.1:8000/.
+
+For production with MySQL, edit `.env` to set `DB_DRIVER=mysql` plus the `DB_HOST`/`DB_PORT`/etc. variables, then:
+
+```bash
+mysql -u root -p < database/schema.sql
+```
 
 ## Deployment
 
