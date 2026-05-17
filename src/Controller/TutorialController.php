@@ -44,7 +44,12 @@ final class TutorialController
 
         $email = EmailAddress::fromString($rawEmail);
         if (!$this->domainChecker->resolves($email->domain)) {
-            return $this->alert($res, $this->dnsErrorMessage($email->domain));
+            return $this->alert(
+                $res,
+                'Ocorreu um erro de DNS. Prováveis motivos:',
+                $this->dnsErrorReasons($email->domain),
+                $this->dnsErrorFooter(),
+            );
         }
 
         $tutorial = $this->tutorials->find($tutorialId);
@@ -64,11 +69,21 @@ final class TutorialController
         return $res->withHeader('Content-Type', 'text/html; charset=utf-8');
     }
 
-    private function alert(ResponseInterface $res, string $message): ResponseInterface
-    {
+    /**
+     * @param list<array{label: string, href: string}> $reasons
+     * @param array{text: string, label: string, href: string}|null $footer
+     */
+    private function alert(
+        ResponseInterface $res,
+        string $message,
+        array $reasons = [],
+        ?array $footer = null,
+    ): ResponseInterface {
         $html = $this->twig->render('partials/alert.html.twig', [
             'type' => 'danger',
             'message' => $message,
+            'reasons' => $reasons,
+            'footer' => $footer,
         ]);
         $res->getBody()->write($html);
         return $res->withHeader('Content-Type', 'text/html; charset=utf-8');
@@ -83,22 +98,33 @@ final class TutorialController
         return (string) ($req->getServerParams()['REMOTE_ADDR'] ?? '');
     }
 
-    private function dnsErrorMessage(string $domain): string
+    /**
+     * @return list<array{label: string, href: string}>
+     */
+    private function dnsErrorReasons(string $domain): array
     {
         $tld = substr(strrchr($domain, '.') ?: '.', 1);
-        $link = match ($tld) {
+        $whois = match ($tld) {
             'br' => 'https://registro.br/cgi-bin/whois/?qr=' . urlencode($domain),
             'rio' => 'http://whois.nic.rio/',
             default => 'http://reports.internic.net/cgi/whois?whois_nic=' . urlencode($domain) . '&type=domain',
         };
-        $hostnetHelp = 'http://www.hostnet.com.br/wiki/index.php/DNS#Propaga.C3.A7.C3.A3o_de_DNS:';
-        $hd = 'https://painel.hostnet.com.br/helpdesk';
-        return 'Ocorreu um erro de DNS. Prováveis motivos:'
-            . '<ol>'
-            . '<li><a href="' . $link . '" target="_blank">Seu domínio não está registrado</a></li>'
-            . '<li><a href="' . $link . '" target="_blank">Seu domínio está registrado, porém seus DNS não apontam para a Hostnet</a></li>'
-            . '<li><a href="' . $hostnetHelp . '" target="_blank">Houve uma alteração recente de DNS, e a propagação ainda não foi feita</a></li>'
-            . '</ol>'
-            . 'Para mais detalhes, entre em contato conosco via <a href="' . $hd . '">HelpDesk</a>.';
+        return [
+            ['label' => 'Seu domínio não está registrado', 'href' => $whois],
+            ['label' => 'Seu domínio está registrado, porém seus DNS não apontam para a Hostnet', 'href' => $whois],
+            ['label' => 'Houve uma alteração recente de DNS, e a propagação ainda não foi feita', 'href' => 'http://www.hostnet.com.br/wiki/index.php/DNS#Propaga.C3.A7.C3.A3o_de_DNS:'],
+        ];
+    }
+
+    /**
+     * @return array{text: string, label: string, href: string}
+     */
+    private function dnsErrorFooter(): array
+    {
+        return [
+            'text' => 'Para mais detalhes, entre em contato conosco via',
+            'label' => 'HelpDesk',
+            'href' => 'https://painel.hostnet.com.br/helpdesk',
+        ];
     }
 }

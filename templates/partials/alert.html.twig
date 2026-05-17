@@ -1,6 +1,15 @@
-{# `message` is trusted HTML built by controllers (DNS error w/ <a> tags, etc.). Never pass user input directly. #}
 <div class="alert alert-{{ type|default('danger') }}">
     <i class="fa fa-exclamation-circle fa-lg"></i>
     <span class="close" data-dismiss="alert">&times;</span>
-    {{ message|raw }}
+    <p>{{ message }}</p>
+    {% if reasons is defined and reasons %}
+        <ol>
+            {% for r in reasons %}
+                <li><a href="{{ r.href }}" target="_blank" rel="noopener">{{ r.label }}</a></li>
+            {% endfor %}
+        </ol>
+    {% endif %}
+    {% if footer is defined and footer %}
+        <p>{{ footer.text }} <a href="{{ footer.href }}" target="_blank" rel="noopener">{{ footer.label }}</a>.</p>
+    {% endif %}
 </div>

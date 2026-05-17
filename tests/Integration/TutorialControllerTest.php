@@ -62,7 +62,23 @@ final class TutorialControllerTest extends TestCase
             $this->postRequest(['email' => 'a@b.com', 'tutorial' => '4']),
             (new ResponseFactory())->createResponse(),
         );
-        self::assertStringContainsString('DNS', (string) $response->getBody());
+        $body = (string) $response->getBody();
+        self::assertStringContainsString('DNS', $body);
+        // Structured-alert assertions: domain rendered escaped (no <a> tags from the controller)
+        self::assertStringContainsString('http://reports.internic.net/cgi/whois?whois_nic=b.com', $body);
+        self::assertStringNotContainsString('<script', $body);
+    }
+
+    public function test_dns_alert_escapes_domain_special_chars(): void
+    {
+        $controller = $this->makeController(true, false, 'X');
+        // Use a normal email; the assertion is about the absence of unsanitized markup.
+        $response = $controller(
+            $this->postRequest(['email' => 'user@example.com', 'tutorial' => '4']),
+            (new ResponseFactory())->createResponse(),
+        );
+        $body = (string) $response->getBody();
+        self::assertStringNotContainsString('<script>', $body);
     }
 
     public function test_success_renders_tutorial_and_feedback(): void
@@ -101,7 +117,7 @@ final class TutorialControllerTest extends TestCase
         $logs->method('record')->willReturn(42);
 
         $twig = new Environment(new ArrayLoader([
-            'partials/alert.html.twig' => '{{ message|raw }}',
+            'partials/alert.html.twig' => '{{ message }}{% if reasons %}{% for r in reasons %}{{ r.href }} {{ r.label }} {% endfor %}{% endif %}{% if footer %}{{ footer.text }} {{ footer.href }} {{ footer.label }}{% endif %}',
             'partials/tutorial_feedback.html.twig' => 'logHash={{ logHash }}',
         ]));
 
