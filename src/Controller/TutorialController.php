@@ -50,7 +50,7 @@ final class TutorialController
             return $this->alert($res, 'Tutorial inexistente');
         }
 
-        $ip = $req->getHeaderLine('X-Forwarded-For') ?: ($req->getServerParams()['REMOTE_ADDR'] ?? '');
+        $ip = $this->clientIp($req);
         $logId = $this->logs->record($email->address, $tutorial->id, $ip);
 
         $rendered = $this->renderer->render($tutorial, $email);
@@ -70,6 +70,15 @@ final class TutorialController
         ]);
         $res->getBody()->write($html);
         return $res->withHeader('Content-Type', 'text/html; charset=utf-8');
+    }
+
+    private function clientIp(ServerRequestInterface $req): string
+    {
+        $forwarded = $req->getHeaderLine('X-Forwarded-For');
+        if ($forwarded !== '') {
+            return trim(explode(',', $forwarded, 2)[0]);
+        }
+        return (string) ($req->getServerParams()['REMOTE_ADDR'] ?? '');
     }
 
     private function dnsErrorMessage(string $domain): string
