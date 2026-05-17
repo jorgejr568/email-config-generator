@@ -1,0 +1,44 @@
+<p>Na tela inicial do sistema clique no aplicativo de <b>E-mail</b>.
+</p><p><br />
+    <a href="http://wiki.hostnet.com.br/images/b/b4/1._E-mail.PNG" data-lightbox="img"><img src="http://wiki.hostnet.com.br/images/b/b4/1._E-mail.PNG"></a>
+</p><p><br />
+    Depois clique em <b>Configurações</b>, onde nos dará mais opções para iniciar a configuração. (Caso não consiga visualizar a barra da direita, coloque o mouse no canto inferior direito da tela.)
+</p><p><br />
+    <a href="http://wiki.hostnet.com.br/images/8/8d/2._Configura%C3%A7%C3%A3o.png" data-lightbox="img"><img src="http://wiki.hostnet.com.br/images/8/8d/2._Configura%C3%A7%C3%A3o.png"></a>
+</p><p><br />
+    Após isso clique em <b>Contas</b>, do lado direito o primeiro item:
+</p><p><br />
+    <a href="http://wiki.hostnet.com.br/images/9/98/3._Contas.PNG" data-lightbox="img"><img src="http://wiki.hostnet.com.br/images/9/98/3._Contas.PNG"></a>
+</p><p><br />
+    Depois clique em <b>Adicionar uma conta</b>:
+</p><p><br />
+    <a href="http://wiki.hostnet.com.br/images/e/e8/4._Adicionar_nova_conta.PNG" data-lightbox="img"><img src="http://wiki.hostnet.com.br/images/e/e8/4._Adicionar_nova_conta.PNG"></a>
+
+</p><p><br />
+    Clique na opção <b>Outra Conta</b>, já que vamos cadastrar uma conta de e-mail empresarial ou pessoal:
+</p><p><br />
+    <a href="http://wiki.hostnet.com.br/images/1/10/5._Outra_Conta.PNG" data-lightbox="img"><img src="http://wiki.hostnet.com.br/images/1/10/5._Outra_Conta.PNG"></a>
+
+</p><p><br />
+    Isso irá fazer com que abra uma nova tela, clique em <b>Mostrar mais detalhes</b>:
+</p><p><br />
+    <a href="http://wiki.hostnet.com.br/images/6/60/6._Mostrar_mais_detalhes.PNG" data-lightbox="img"><img src="http://wiki.hostnet.com.br/images/6/60/6._Mostrar_mais_detalhes.PNG"></a>
+</p><p><br />
+    Aparecerão três novos campos, <b>Nome de usuário, Servidor de email de entrada (IMAP), Servidor de email de saída (SMTP)</b>, preencha todos. Deixe marcada a opção <b>“Meu servidor de saída requer autenticação”</b>.
+</p>
+<ul><li> <b>E-mail</b>: {{ email }}
+    </li><li> <b>Nome de Usuário</b>: {{ accountUser }}
+    </li><li> <b>Senha</b>: senha do seu e-mail
+    </li><li> <b>Servidor de e-mail de entrada ( IMAP )</b>: mbox.{{ domain }}
+    </li><li> <b>Servidor de e-mail de saída ( SMTP )</b>: smtp.{{ domain }}
+    </li></ul>
+<p><br />
+    <img src="{{ overlay(tutorialDir ~ '/Img1.png', [
+        {text: email,            x: 157, y: 108},
+        {text: accountUser,      x: 157, y: 154},
+        {text: 'mbox.' ~ domain, x: 157, y: 246},
+        {text: 'smtp.' ~ domain, x: 157, y: 317}
+    ]) }}">
+</p><p><br />
+    Pronto! Após clicar no botão <b>Conectar</b> aguarde a configuração ser finalizada, e sua conta já estará disponível para envio/recebimento de mensagens.
+</p>

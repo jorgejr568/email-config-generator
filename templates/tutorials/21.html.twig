@@ -1,0 +1,42 @@
+<p>Abra o <b>Windows Mail</b>, clique em: <b>Ferramentas</b> >> <b>Contas</b>.<br /><br />
+</p>
+<a href="http://wiki.hostnet.com.br/images/1/1f/A1.jpg" data-lightbox="img"><img src="http://wiki.hostnet.com.br/images/1/1f/A1.jpg"></a>
+<p>Na tela <b>Contas na Internet</b>, clique no botão <b>Adicionar</b>.<br /><br />
+</p>
+<a href="http://wiki.hostnet.com.br/images/7/77/B1.jpg" data-lightbox="img"><img src="http://wiki.hostnet.com.br/images/7/77/B1.jpg"></a> <br /><br />
+<p>O assistente de configuração do <b>Windows Mail</b> será iniciado. Em <b>Tipo de Conta</b> selecione a opção <b>Conta de Email</b> e, depois, clique em <b>Avançar</b>.<br /><br />
+</p>
+<a href="http://wiki.hostnet.com.br/images/9/92/C1.jpg" data-lightbox="img"><img src="http://wiki.hostnet.com.br/images/9/92/C1.jpg"></a>
+<p>No campo <b>Nome para exibição</b>, informe seu nome.<br /><br />
+</p>
+<img src="{{ overlay(tutorialDir ~ '/D1.png', [
+    {text: accountName, x: 246, y: 199}
+]) }}">
+<br /><br />
+<p>No campo <b>Endereço de email</b> informe: <b>{{ email }}</b><br /><br />
+</p>
+<img src="{{ overlay(tutorialDir ~ '/E1.png', [
+    {text: email, x: 191, y: 159}
+]) }}"> <br /><br />
+<p>Na tela <b>Configurar Servidores de email</b>, preencha os campos.<br />
+</p>
+<ul><li> No campo <b>Tipo de servidor de entrada de emails</b>, selecione a opção <b>POP3</b> ou <b>IMAP</b>.
+    </li><li> No campo <b>Servidor de entrada de emails (POP3, IMAP)</b>: mbox.{{ domain }}
+    </li><li> No campo <b>Servidor de saída de emails (SMTP)</b>: smtp.{{ domain }}<br /><br />
+    </li></ul>
+<p>Marque a opção <b>O servidor de saída requer autenticação</b> e, depois, clique no botão <b>Avançar</b>.<br /><br />
+</p>
+<img src="{{ overlay(tutorialDir ~ '/F1.png', [
+    {text: 'mbox.' ~ domain, x: 71, y: 178},
+    {text: 'smtp.' ~ domain, x: 71, y: 243}
+]) }}"> <br /><br />
+<p>No campo <b>Nome de usuário do email</b>, informe o e-mail completo trocando o sinal arroba ( <b>@</b> ) pelo sinal de igualdade ( <b>=</b> ), ficando assim:  <b>{{ accountUser }}</b><br /><br />
+</p>
+<img src="{{ overlay(tutorialDir ~ '/G1.png', [
+    {text: accountUser, x: 198, y: 132}
+]) }}"> <br /><br />
+<p><b>NÃO</b> marque a opção <b>Não baixar meus emails agora</b> e clique em <b>Concluir</b>.
+</p>
+<a href="http://wiki.hostnet.com.br/images/b/b4/H1.jpg" data-lightbox='imagem-data'><img alt="H1.jpg" src="http://wiki.hostnet.com.br/images/b/b4/H1.jpg" /></a> <br /><br />
+<p><b>Pronto</b>! A sua conta já está configurada. Basta clicar no botão <b>Fechar</b>.
+</p>
