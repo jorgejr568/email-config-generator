@@ -12,12 +12,14 @@ use Slim\Factory\AppFactory;
 
 final class App
 {
-    /** @param array<string, string> $env */
+    /**
+     * @param array<string, string> $env
+     * @return SlimApp<\DI\Container>
+     */
     public static function create(array $env, ?string $appRoot = null): SlimApp
     {
         $container = ContainerFactory::create($env, $appRoot);
-        AppFactory::setContainer($container);
-        $app = AppFactory::create();
+        $app = AppFactory::createFromContainer($container);
 
         $app->addRoutingMiddleware();
         $app->addErrorMiddleware(
