@@ -17,12 +17,12 @@ use Twig\Loader\FilesystemLoader;
 final class ContainerFactory
 {
     /** @param array<string, string> $env */
-    public static function create(array $env): Container
+    public static function create(array $env, ?string $appRoot = null): Container
     {
         $builder = new ContainerBuilder();
         $builder->useAutowiring(true);
         $builder->addDefinitions([
-            Config::class => static fn () => new Config($env),
+            Config::class => static fn () => new Config($env, $appRoot),
             PDO::class => static function (Config $c): PDO {
                 $dsn = sprintf(
                     'mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',

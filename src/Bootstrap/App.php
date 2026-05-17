@@ -13,9 +13,9 @@ use Slim\Factory\AppFactory;
 final class App
 {
     /** @param array<string, string> $env */
-    public static function create(array $env): SlimApp
+    public static function create(array $env, ?string $appRoot = null): SlimApp
     {
-        $container = ContainerFactory::create($env);
+        $container = ContainerFactory::create($env, $appRoot);
         AppFactory::setContainer($container);
         $app = AppFactory::create();
 

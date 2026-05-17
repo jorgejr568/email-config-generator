@@ -40,4 +40,49 @@ final class ConfigTest extends TestCase
         $this->expectException(\RuntimeException::class);
         (new Config([]))->baseUrl();
     }
+
+    public function test_resolves_relative_storage_paths_against_app_root(): void
+    {
+        $config = new Config([
+            'STORAGE_IMAGES_ORIGINALS' => 'storage/images/originals',
+            'STORAGE_IMAGES_GENERATED' => 'storage/images/generated',
+            'LOG_PATH' => 'var/log/app.log',
+            'TWIG_CACHE' => 'var/cache/twig',
+        ], '/srv/app');
+
+        self::assertSame('/srv/app/storage/images/originals', $config->originalsPath());
+        self::assertSame('/srv/app/storage/images/generated', $config->generatedPath());
+        self::assertSame('/srv/app/var/log/app.log', $config->logPath());
+        self::assertSame('/srv/app/var/cache/twig', $config->twigCache());
+    }
+
+    public function test_leaves_absolute_storage_paths_unchanged(): void
+    {
+        $config = new Config([
+            'STORAGE_IMAGES_ORIGINALS' => '/abs/originals',
+            'STORAGE_IMAGES_GENERATED' => '/abs/generated',
+            'LOG_PATH' => '/abs/log/app.log',
+            'TWIG_CACHE' => '/abs/cache',
+        ], '/srv/app');
+
+        self::assertSame('/abs/originals', $config->originalsPath());
+        self::assertSame('/abs/generated', $config->generatedPath());
+        self::assertSame('/abs/log/app.log', $config->logPath());
+        self::assertSame('/abs/cache', $config->twigCache());
+    }
+
+    public function test_returns_raw_storage_paths_when_no_app_root_provided(): void
+    {
+        $config = new Config([
+            'STORAGE_IMAGES_ORIGINALS' => 'relative/originals',
+            'STORAGE_IMAGES_GENERATED' => 'relative/generated',
+            'LOG_PATH' => 'relative/log',
+            'TWIG_CACHE' => 'relative/cache',
+        ]);
+
+        self::assertSame('relative/originals', $config->originalsPath());
+        self::assertSame('relative/generated', $config->generatedPath());
+        self::assertSame('relative/log', $config->logPath());
+        self::assertSame('relative/cache', $config->twigCache());
+    }
 }
