@@ -16,13 +16,13 @@
                             <option></option>
                             {% if isMobile %}
                                 {% for t in tutorials %}
-                                    <option value="{{ t.id }}" {{ t.id == selectedTutorialId ? 'selected' }}>{{ t.name }}</option>
+                                    <option value="{{ t.slug }}" {{ t.slug == selectedTutorialSlug ? 'selected' }}>{{ t.name }}</option>
                                 {% endfor %}
                             {% else %}
                                 {% for group in groups %}
                                     <optgroup label="{{ group.name }}">
-                                        {% for t in tutorialsByGroup[group.id] ?? [] %}
-                                            <option value="{{ t.id }}" {{ t.id == selectedTutorialId ? 'selected' }}>{{ t.name }}</option>
+                                        {% for t in tutorialsByGroup[group.slug] ?? [] %}
+                                            <option value="{{ t.slug }}" {{ t.slug == selectedTutorialSlug ? 'selected' }}>{{ t.name }}</option>
                                         {% endfor %}
                                     </optgroup>
                                 {% endfor %}
