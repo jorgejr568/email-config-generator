@@ -71,10 +71,8 @@ final class ContainerFactory
                 $log->pushHandler(new StreamHandler($logPath, Logger::DEBUG));
                 return $log;
             },
-            \EmailConfig\Repository\TutorialRepository::class => static fn (Config $c, PDO $p) =>
-                new \EmailConfig\Repository\TutorialRepository($p, $c->dbTablePrefix()),
-            \EmailConfig\Repository\GroupRepository::class => static fn (Config $c, PDO $p) =>
-                new \EmailConfig\Repository\GroupRepository($p, $c->dbTablePrefix()),
+            \EmailConfig\Catalog\TutorialCatalog::class => static fn () =>
+                new \EmailConfig\Catalog\TutorialCatalog(),
             \EmailConfig\Repository\LogRepository::class => static fn (Config $c, PDO $p) =>
                 new \EmailConfig\Repository\LogRepository($p, $c->dbTablePrefix()),
             \EmailConfig\Repository\AnalyticsRepository::class => static fn (Config $c, PDO $p) =>
@@ -86,14 +84,12 @@ final class ContainerFactory
             \EmailConfig\Service\MobileDetector::class => static fn () =>
                 new \EmailConfig\Service\MobileDetector(),
             \EmailConfig\Controller\HomeController::class => static fn (
-                \EmailConfig\Repository\TutorialRepository $t,
-                \EmailConfig\Repository\GroupRepository $g,
+                \EmailConfig\Catalog\TutorialCatalog $catalog,
                 \EmailConfig\Service\MobileDetector $m,
                 \Twig\Environment $twig,
                 Config $c,
             ) => new \EmailConfig\Controller\HomeController(
-                $t,
-                $g,
+                $catalog,
                 $m,
                 $twig,
                 $c->baseUrl(),

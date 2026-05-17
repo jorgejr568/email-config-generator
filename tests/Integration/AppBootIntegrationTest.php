@@ -6,7 +6,6 @@ namespace EmailConfig\Tests\Integration;
 
 use EmailConfig\Domain\EmailAddress;
 use EmailConfig\Domain\Tutorial;
-use EmailConfig\Domain\TutorialStatus;
 use EmailConfig\Service\TutorialRenderer;
 use PHPUnit\Framework\TestCase;
 use Twig\Environment;
@@ -23,7 +22,7 @@ final class AppBootIntegrationTest extends TestCase
         $this->expectExceptionMessageMatches('/Missing tutorial template/');
 
         $renderer->render(
-            new Tutorial(999, 'absent', 1, TutorialStatus::OK),
+            new Tutorial('nope', 'absent', 'mobile'),
             EmailAddress::fromString('a@b.com'),
         );
     }

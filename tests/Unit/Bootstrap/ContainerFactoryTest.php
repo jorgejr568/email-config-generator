@@ -17,6 +17,7 @@ final class ContainerFactoryTest extends TestCase
 
         self::assertInstanceOf(Config::class, $container->get(Config::class));
         self::assertInstanceOf(Environment::class, $container->get(Environment::class));
+        self::assertInstanceOf(\EmailConfig\Catalog\TutorialCatalog::class, $container->get(\EmailConfig\Catalog\TutorialCatalog::class));
     }
 
     /** @return array<string, string> */
