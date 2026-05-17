@@ -54,6 +54,12 @@ final class ContainerFactory
                 new \EmailConfig\Repository\LogRepository($p, $c->dbTablePrefix()),
             \EmailConfig\Repository\AnalyticsRepository::class => static fn (Config $c, PDO $p) =>
                 new \EmailConfig\Repository\AnalyticsRepository($p, $c->dbTablePrefix()),
+            \EmailConfig\Service\ImageOverlayService::class => static fn (Config $c) =>
+                new \EmailConfig\Service\ImageOverlayService($c->originalsPath(), $c->generatedPath()),
+            \EmailConfig\Service\DomainChecker::class => static fn () =>
+                new \EmailConfig\Service\DomainChecker(),
+            \EmailConfig\Service\MobileDetector::class => static fn () =>
+                new \EmailConfig\Service\MobileDetector(),
         ]);
         return $builder->build();
     }
