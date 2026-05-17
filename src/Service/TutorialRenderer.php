@@ -17,11 +17,11 @@ class TutorialRenderer
 
     public function render(Tutorial $tutorial, EmailAddress $email): string
     {
-        $template = "tutorials/{$tutorial->id}.html.twig";
+        $template = "tutorials/{$tutorial->slug}.html.twig";
         try {
             return $this->twig->render($template, [
                 'tutorial' => $tutorial,
-                'tutorialDir' => (string) $tutorial->id,
+                'tutorialDir' => $tutorial->slug,
                 'email' => $email->address,
                 'domain' => $email->domain,
                 'accountName' => $email->accountName,
