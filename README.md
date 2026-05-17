@@ -59,6 +59,54 @@ php -S 127.0.0.1:8000 -t public/
 
 Then visit http://127.0.0.1:8000/.
 
+## Deployment
+
+### Apache
+
+Point your DocumentRoot at `public/`. The shipped `public/.htaccess` handles URL rewriting to the front controller. Ensure `mod_rewrite` is enabled and `AllowOverride All` is set for the docroot:
+
+```apache
+<Directory /var/www/email-config-generator/public>
+    AllowOverride All
+    Require all granted
+</Directory>
+```
+
+### nginx
+
+```nginx
+server {
+    listen 80;
+    server_name email-config.example;
+    root   /var/www/email-config-generator/public;
+    index  index.php;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location ~ \.php$ {
+        fastcgi_pass   unix:/run/php/php8.3-fpm.sock;
+        fastcgi_index  index.php;
+        fastcgi_param  SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+        include        fastcgi_params;
+    }
+
+    # Long cache for static assets
+    location ~* \.(css|js|png|jpg|jpeg|gif|svg|ico|woff2?)$ {
+        expires 30d;
+        access_log off;
+    }
+}
+```
+
+Before first request, create writable runtime directories:
+
+```bash
+mkdir -p var/log var/cache/twig storage/images/generated
+chown -R www-data:www-data var storage/images/generated
+```
+
 ## Testing
 
 ```bash
