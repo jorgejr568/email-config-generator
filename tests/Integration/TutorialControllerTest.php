@@ -98,8 +98,6 @@ final class TutorialControllerTest extends TestCase
             ->createServerRequest('POST', '/tutorial')
             ->withParsedBody($body)
             ->withHeader('X-Forwarded-For', '10.0.0.5')
-            ->withAttribute('csrf_name_key', 'csrf_name')
-            ->withAttribute('csrf_value_key', 'csrf_value')
             ->withAttribute('csrf_name', 'fixture-name')
             ->withAttribute('csrf_value', 'fixture-value');
     }

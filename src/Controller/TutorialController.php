@@ -64,8 +64,6 @@ final class TutorialController
         $feedback = $this->twig->render('partials/tutorial_feedback.html.twig', [
             'logHash' => md5((string) $logId),
             'csrf' => [
-                'nameKey' => (string) $req->getAttribute('csrf_name_key'),
-                'valueKey' => (string) $req->getAttribute('csrf_value_key'),
                 'name' => (string) $req->getAttribute('csrf_name'),
                 'value' => (string) $req->getAttribute('csrf_value'),
             ],

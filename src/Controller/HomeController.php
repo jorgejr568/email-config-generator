@@ -43,8 +43,6 @@ final class HomeController
             'selectedTutorialId' => isset($query['tutorial']) ? (int) $query['tutorial'] : null,
             'selectedEmail' => (string) ($query['email'] ?? ''),
             'csrf' => [
-                'nameKey' => (string) $req->getAttribute('csrf_name_key'),
-                'valueKey' => (string) $req->getAttribute('csrf_value_key'),
                 'name' => (string) $req->getAttribute('csrf_name'),
                 'value' => (string) $req->getAttribute('csrf_value'),
             ],
