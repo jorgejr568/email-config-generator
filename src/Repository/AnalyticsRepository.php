@@ -5,7 +5,7 @@ namespace EmailConfig\Repository;
 
 use PDO;
 
-final class AnalyticsRepository
+class AnalyticsRepository
 {
     public function __construct(
         private readonly PDO $pdo,
