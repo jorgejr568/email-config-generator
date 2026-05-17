@@ -38,8 +38,12 @@ final class ContainerFactory
             },
             Environment::class => static function (Config $c, \EmailConfig\Service\ImageOverlayService $svc): Environment {
                 $loader = new FilesystemLoader(__DIR__ . '/../../templates');
+                $cache = $c->debug() ? false : $c->twigCache();
+                if (is_string($cache) && !is_dir($cache)) {
+                    mkdir($cache, 0775, true);
+                }
                 $twig = new Environment($loader, [
-                    'cache' => $c->debug() ? false : $c->twigCache(),
+                    'cache' => $cache,
                     'autoescape' => 'html',
                     'strict_variables' => true,
                 ]);
@@ -51,8 +55,13 @@ final class ContainerFactory
                 return $twig;
             },
             LoggerInterface::class => static function (Config $c): LoggerInterface {
+                $logPath = $c->logPath();
+                $logDir = dirname($logPath);
+                if (!is_dir($logDir)) {
+                    mkdir($logDir, 0775, true);
+                }
                 $log = new Logger('app');
-                $log->pushHandler(new StreamHandler($c->logPath(), Logger::DEBUG));
+                $log->pushHandler(new StreamHandler($logPath, Logger::DEBUG));
                 return $log;
             },
             \EmailConfig\Repository\TutorialRepository::class => static fn (Config $c, PDO $p) =>
