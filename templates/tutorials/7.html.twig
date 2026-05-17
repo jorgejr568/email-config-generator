@@ -1,0 +1,44 @@
+<p>Abra seu programa de e-mail "Microsoft Outlook" do Mac, e clique em "<b>Tools</b>" >> "<b>Accounts...</b>". <br /><br />
+</p><p>
+    <a href="http://wiki.hostnet.com.br/images/0/03/Mo-1.png" data-lightbox="img"><img src="http://wiki.hostnet.com.br/images/0/03/Mo-1.png"></a>
+</p><p>Na próxima tela você deve escolher o tipo de conta, clique em "<b>E-mail Account</b>". <br /><br />
+</p><p>
+    <a href="http://wiki.hostnet.com.br/images/d/df/Mo-2.jpg" data-lightbox="img"><img src="http://wiki.hostnet.com.br/images/d/df/Mo-2.jpg"></a>
+</p><p>Agora informará os dados da sua conta de e-mail.<br />
+</p>
+<ul><li> <b>E-mail address:</b> {{ email }}<br />
+    </li><li> <b>Password:</b> Digite a senha do seu e-mail<br />
+    </li><li> <b>Use name:</b> {{ accountUser }}<br />
+    </li><li> <b>Type:</b> Escolha a opção <b>IMAP</b> ou <b>POP3</b>. Recomendamos que escolha <b>IMAP</b> caso não tenha uma preferência. <br />
+    </li><li> <b>Incoming server:</b> mbox.{{ domain }}<br />
+    </li><li> <b>Outgoing server:</b>  smtp.{{ domain }}<br /><br />
+    </li></ul>
+<p>Depois de preencher clique em "<b>Add Account</b>".<br /><br />
+</p><p>
+    <img src="{{ overlay(tutorialDir ~ '/Img1.png', [
+        {text: email,            x: 137, y: 48},
+        {text: accountUser,      x: 137, y: 163},
+        {text: 'mbox.' ~ domain, x: 137, y: 221},
+        {text: 'smtp.' ~ domain, x: 137, y: 295}
+    ]) }}"></p><p>Na próxima tela verá todos os dados que preencheu. Basta fechá-la.<br /><br />
+</p><p>
+    <img src="{{ overlay(tutorialDir ~ '/Img2.png', [
+        {text: accountName,      x: 20,  y: 69,  font: 6, color: [255,255,255]},
+        {text: email,            x: 20,  y: 83,           color: [255,255,255]},
+        {text: accountName,      x: 274, y: 106},
+        {text: accountName,      x: 274, y: 151},
+        {text: email,            x: 274, y: 173},
+        {text: accountUser,      x: 274, y: 219},
+        {text: 'mbox.' ~ domain, x: 274, y: 263},
+        {text: 'smtp.' ~ domain, x: 274, y: 335}
+    ]) }}">
+</p><p>Pronto seu <b>Microsoft Outlook (Mac OS X)</b> está configurado para os servidores da <b>Hostnet</b>.<br /><br />
+</p><p>
+    <img src="{{ overlay(tutorialDir ~ '/Img3.png', [
+        {text: accountName,       x: 42,  y: 138, color: [255,255,255]},
+        {text: accountName,       x: 321, y: 18},
+        {text: accountName ~ ',', x: 451, y: 191},
+        {text: email,             x: 461, y: 174, font: 1}
+    ]) }}">
+</p><p>Envie um e-mail para <b>suporte@hostnet.com.br</b> com o assunto teste para certificar que funcionou corretamente.
+</p>
