@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace EmailConfig\Service;
 
-final class ImageOverlayService
+class ImageOverlayService
 {
     public function __construct(
         private readonly string $originalsDir,

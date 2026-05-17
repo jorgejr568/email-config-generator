@@ -33,13 +33,18 @@ final class ContainerFactory
                     PDO::ATTR_EMULATE_PREPARES => false,
                 ]);
             },
-            Environment::class => static function (Config $c): Environment {
+            Environment::class => static function (Config $c, \EmailConfig\Service\ImageOverlayService $svc): Environment {
                 $loader = new FilesystemLoader(__DIR__ . '/../../templates');
-                return new Environment($loader, [
+                $twig = new Environment($loader, [
                     'cache' => $c->debug() ? false : $c->twigCache(),
                     'autoescape' => 'html',
                     'strict_variables' => true,
                 ]);
+                $twig->addExtension(new \EmailConfig\Twig\OverlayExtension(
+                    $svc,
+                    rtrim($c->baseUrl(), '/') . '/assets/originals/',
+                ));
+                return $twig;
             },
             LoggerInterface::class => static function (Config $c): LoggerInterface {
                 $log = new Logger('app');
