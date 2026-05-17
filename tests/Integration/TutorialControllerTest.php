@@ -69,10 +69,9 @@ final class TutorialControllerTest extends TestCase
         self::assertStringNotContainsString('<script', $body);
     }
 
-    public function test_dns_alert_escapes_domain_special_chars(): void
+    public function test_dns_alert_body_contains_no_script_tags(): void
     {
         $controller = $this->makeController(true, false, 'X');
-        // Use a normal email; the assertion is about the absence of unsanitized markup.
         $response = $controller(
             $this->postRequest(['email' => 'user@example.com', 'tutorial' => '4']),
             (new ResponseFactory())->createResponse(),
@@ -116,6 +115,8 @@ final class TutorialControllerTest extends TestCase
         $logs = $this->createMock(LogRepository::class);
         $logs->method('record')->willReturn(42);
 
+        // The alert stub mirrors the field set of templates/partials/alert.html.twig.
+        // Update both files together if alert grows a new field.
         $twig = new Environment(new ArrayLoader([
             'partials/alert.html.twig' => '{{ message }}{% if reasons %}{% for r in reasons %}{{ r.href }} {{ r.label }} {% endfor %}{% endif %}{% if footer %}{{ footer.text }} {{ footer.href }} {{ footer.label }}{% endif %}',
             'partials/tutorial_feedback.html.twig' => 'logHash={{ logHash }}',
