@@ -72,7 +72,12 @@ final class ContainerFactory
                     session_start();
                 }
                 $responseFactory = (new \Slim\Psr7\Factory\ResponseFactory());
-                return new \Slim\Csrf\Guard($responseFactory);
+                $guard = new \Slim\Csrf\Guard($responseFactory);
+                // Reuse the same token for the whole session so the home form's
+                // hidden inputs stay valid across multiple submissions without
+                // any client-side rotation dance.
+                $guard->setPersistentTokenMode(true);
+                return $guard;
             },
             LoggerInterface::class => static function (Config $c): LoggerInterface {
                 $logPath = $c->logPath();

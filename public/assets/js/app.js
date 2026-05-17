@@ -39,7 +39,6 @@
                     result.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 });
                 syncUrlFromForm(formData);
-                refreshCsrfTokens();
             } catch (err) {
                 result.innerHTML = errorAlert('Não foi possível gerar o tutorial. Verifique sua conexão e tente novamente.');
             } finally {
@@ -57,23 +56,6 @@
             url.searchParams.set('tutorial', String(slug));
             url.searchParams.set('email', String(email));
             history.replaceState({}, '', url);
-        }
-
-        /**
-         * The tutorial response embeds a fresh CSRF pair in the feedback partial
-         * (the Slim CSRF Guard rotates tokens per request). Copy them back into
-         * the home form so the next submission validates without a page reload.
-         */
-        function refreshCsrfTokens() {
-            const feedbackForm = result.querySelector('.feedback form');
-            if (!feedbackForm) return;
-            const nextName  = feedbackForm.querySelector('input[name="csrf_name"]')?.value;
-            const nextValue = feedbackForm.querySelector('input[name="csrf_value"]')?.value;
-            if (!nextName || !nextValue) return;
-            const nameInput  = form.querySelector('input[name="csrf_name"]');
-            const valueInput = form.querySelector('input[name="csrf_value"]');
-            if (nameInput)  nameInput.value  = nextName;
-            if (valueInput) valueInput.value = nextValue;
         }
 
         function errorAlert(message) {
